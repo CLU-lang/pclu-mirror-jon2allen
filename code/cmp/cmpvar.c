@@ -1152,9 +1152,7 @@ CLUREF *ret_1;
             CLUREF T_4_5;
             CLUREF T_4_6;
             CLUREF T_4_7;
-            T_4_1.num = pos.num - 1;
-             if ((T_4_1.num >= 0 && pos.num < 0 && (-1) < 0) || 
-                 (T_4_1.num <= 0 && pos.num > 0 && (-1) > 0)) {
+            if (__builtin_sub_overflow(pos.num, 1, &T_4_1.num)) {
                 err = ERR_overflow;
                 goto ex_1;}
             err = stringOPsubstr(line, CLU_1, T_4_1, &T_4_2);
@@ -1163,9 +1161,7 @@ CLUREF *ret_1;
             if (err != ERR_ok) goto ex_1;
             err = stringOPconcat(T_4_2, T_4_3, &T_4_4);
             if (err != ERR_ok) goto ex_1;
-            T_4_5.num = pos.num + 4;
-             if ((T_4_5.num > 0 && pos.num < 0 && 4 < 0) || 
-                 (T_4_5.num < 0 && pos.num > 0 && 4 > 0)) {
+            if (__builtin_add_overflow(pos.num, 4, &T_4_5.num)) {
                 err = ERR_overflow;
                 goto ex_1;}
             err = stringOPrest(line, T_4_5, &T_4_6);

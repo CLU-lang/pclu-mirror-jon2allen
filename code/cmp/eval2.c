@@ -1268,16 +1268,12 @@ CLUREF *ret_1;
                                 CLUREF T_7_3;
                                 CLUREF T_7_4;
                                 CLUREF T_7_5;
-                                T_7_1.num = i.num - 1;
-                                 if ((T_7_1.num >= 0 && i.num < 0 && (-1) < 0) || 
-                                     (T_7_1.num <= 0 && i.num > 0 && (-1) > 0)) {
+                                if (__builtin_sub_overflow(i.num, 1, &T_7_1.num)) {
                                     err = ERR_overflow;
                                     goto ex_1;}
                                 err = sequenceOPsubseq(sels, CLU_1, T_7_1, &T_7_2);
                                 if (err != ERR_ok) goto ex_1;
-                                T_7_3.num = i.num + 1;
-                                 if ((T_7_3.num > 0 && i.num < 0 && 1 < 0) || 
-                                     (T_7_3.num < 0 && i.num > 0 && 1 > 0)) {
+                                if (__builtin_add_overflow(i.num, 1, &T_7_3.num)) {
                                     err = ERR_overflow;
                                     goto ex_1;}
                                 err = sequenceOPsubseq(sels, T_7_3, iz, &T_7_4);
@@ -1294,16 +1290,12 @@ CLUREF *ret_1;
                                 CLUREF T_7_3;
                                 CLUREF T_7_4;
                                 CLUREF T_7_5;
-                                T_7_1.num = j.num - 1;
-                                 if ((T_7_1.num >= 0 && j.num < 0 && (-1) < 0) || 
-                                     (T_7_1.num <= 0 && j.num > 0 && (-1) > 0)) {
+                                if (__builtin_sub_overflow(j.num, 1, &T_7_1.num)) {
                                     err = ERR_overflow;
                                     goto ex_1;}
                                 err = sequenceOPsubseq(fields, CLU_1, T_7_1, &T_7_2);
                                 if (err != ERR_ok) goto ex_1;
-                                T_7_3.num = j.num + 1;
-                                 if ((T_7_3.num > 0 && j.num < 0 && 1 < 0) || 
-                                     (T_7_3.num < 0 && j.num > 0 && 1 > 0)) {
+                                if (__builtin_add_overflow(j.num, 1, &T_7_3.num)) {
                                     err = ERR_overflow;
                                     goto ex_1;}
                                 err = sequenceOPsubseq(fields, T_7_3, jz, &T_7_4);

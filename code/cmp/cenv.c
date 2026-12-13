@@ -680,9 +680,7 @@ CLUREF e;
     CLUREF T_1_1;
     CLUREF T_1_2;
     T_1_1.num = e.vec->data[3];
-    T_1_2.num = T_1_1.num + 1;
-     if ((T_1_2.num > 0 && T_1_1.num < 0 && 1 < 0) || 
-         (T_1_2.num < 0 && T_1_1.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(T_1_1.num, 1, &T_1_2.num)) {
         err = ERR_overflow;
         goto ex_0;}
     e.vec->data[3]  = T_1_2.num;
@@ -724,9 +722,7 @@ CLUREF e;
     CLUREF T_1_1;
     CLUREF T_1_2;
     T_1_1.num = e.vec->data[3];
-    T_1_2.num = T_1_1.num - 1;
-     if ((T_1_2.num >= 0 && T_1_1.num < 0 && (-1) < 0) || 
-         (T_1_2.num <= 0 && T_1_1.num > 0 && (-1) > 0)) {
+    if (__builtin_sub_overflow(T_1_1.num, 1, &T_1_2.num)) {
         err = ERR_overflow;
         goto ex_0;}
     e.vec->data[3]  = T_1_2.num;
@@ -786,9 +782,7 @@ CLUREF types;
         CLUREF T_2_1;
         CLUREF T_2_2;
         T_2_1.num = e.vec->data[18];
-        T_2_2.num = T_2_1.num + 1;
-         if ((T_2_2.num > 0 && T_2_1.num < 0 && 1 < 0) || 
-             (T_2_2.num < 0 && T_2_1.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(T_2_1.num, 1, &T_2_2.num)) {
             err = ERR_overflow;
             goto ex_0;}
         e.vec->data[18]  = T_2_2.num;
@@ -806,9 +800,7 @@ CLUREF types;
     CLUREF T_1_1;
     CLUREF T_1_2;
     T_1_1.num = e.vec->data[3];
-    T_1_2.num = T_1_1.num + 1;
-     if ((T_1_2.num > 0 && T_1_1.num < 0 && 1 < 0) || 
-         (T_1_2.num < 0 && T_1_1.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(T_1_1.num, 1, &T_1_2.num)) {
         err = ERR_overflow;
         goto ex_0;}
     e.vec->data[3]  = T_1_2.num;
@@ -849,9 +841,7 @@ CLUREF types;
         CLUREF T_2_1;
         CLUREF T_2_2;
         T_2_1.num = e.vec->data[18];
-        T_2_2.num = T_2_1.num - 1;
-         if ((T_2_2.num >= 0 && T_2_1.num < 0 && (-1) < 0) || 
-             (T_2_2.num <= 0 && T_2_1.num > 0 && (-1) > 0)) {
+        if (__builtin_sub_overflow(T_2_1.num, 1, &T_2_2.num)) {
             err = ERR_overflow;
             goto ex_0;}
         e.vec->data[18]  = T_2_2.num;
@@ -864,9 +854,7 @@ CLUREF types;
     CLUREF T_1_1;
     CLUREF T_1_2;
     T_1_1.num = e.vec->data[3];
-    T_1_2.num = T_1_1.num - 1;
-     if ((T_1_2.num >= 0 && T_1_1.num < 0 && (-1) < 0) || 
-         (T_1_2.num <= 0 && T_1_1.num > 0 && (-1) > 0)) {
+    if (__builtin_sub_overflow(T_1_1.num, 1, &T_1_2.num)) {
         err = ERR_overflow;
         goto ex_0;}
     e.vec->data[3]  = T_1_2.num;
@@ -984,14 +972,12 @@ CLUREF e;
     CLUREF T_1_4;
     CLUREF T_1_5;
         T_1_1.num = stack.array->ext_high;
-        T_1_2.num = i.num + 1;
-         if ((T_1_2.num > 0 && i.num < 0 && 1 < 0) || 
-             (T_1_2.num < 0 && i.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(i.num, 1, &T_1_2.num)) {
             err = ERR_overflow;
             goto ex_0;}
         T_1_4.num = T_1_2.num;
         T_1_5.num = -1;
-        for (T_1_3.num = T_1_1.num; ((T_1_5.num == 0) || ((T_1_5.num > 0)? (T_1_3.num <= T_1_4.num) : (T_1_3.num >= T_1_4.num))); T_1_3.num += T_1_5.num) {
+        for (T_1_3.num = T_1_1.num; ((T_1_5.num == 0) || ((T_1_5.num > 0)? (T_1_3.num <= T_1_4.num) : (T_1_3.num >= T_1_4.num))); __builtin_add_overflow(T_1_3.num, T_1_5.num, &T_1_3.num) ? (T_1_5.num = 1, T_1_3.num = 1, T_1_4.num = 0) : 0) {
             j.num = T_1_3.num;
 
   LINE(255);
@@ -1173,9 +1159,7 @@ CLUREF e;
     CLUREF T_1_1;
     CLUREF T_1_2;
     T_1_1.num = e.vec->data[19];
-    T_1_2.num = T_1_1.num + 1;
-     if ((T_1_2.num > 0 && T_1_1.num < 0 && 1 < 0) || 
-         (T_1_2.num < 0 && T_1_1.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(T_1_1.num, 1, &T_1_2.num)) {
         err = ERR_overflow;
         goto ex_0;}
     e.vec->data[19]  = T_1_2.num;
@@ -1211,9 +1195,7 @@ CLUREF e;
     CLUREF T_1_1;
     CLUREF T_1_2;
     T_1_1.num = e.vec->data[19];
-    T_1_2.num = T_1_1.num - 1;
-     if ((T_1_2.num >= 0 && T_1_1.num < 0 && (-1) < 0) || 
-         (T_1_2.num <= 0 && T_1_1.num > 0 && (-1) > 0)) {
+    if (__builtin_sub_overflow(T_1_1.num, 1, &T_1_2.num)) {
         err = ERR_overflow;
         goto ex_0;}
     e.vec->data[19]  = T_1_2.num;
@@ -1604,9 +1586,7 @@ CLUREF size;
     CLUREF T_1_1;
     CLUREF T_1_2;
     T_1_1.num = e.vec->data[19];
-    T_1_2.num = T_1_1.num + 1;
-     if ((T_1_2.num > 0 && T_1_1.num < 0 && 1 < 0) || 
-         (T_1_2.num < 0 && T_1_1.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(T_1_1.num, 1, &T_1_2.num)) {
         err = ERR_overflow;
         goto ex_0;}
     e.vec->data[19]  = T_1_2.num;
@@ -1627,15 +1607,13 @@ CLUREF size;
     CLUREF T_1_3;
     CLUREF T_1_4;
     CLUREF T_1_5;
-        T_1_1.num = size.num + 1;
-         if ((T_1_1.num > 0 && size.num < 0 && 1 < 0) || 
-             (T_1_1.num < 0 && size.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(size.num, 1, &T_1_1.num)) {
             err = ERR_overflow;
             goto ex_0;}
         T_1_2.num = stack.array->ext_size;
         T_1_4.num = T_1_2.num;
         T_1_5.num = 1;
-        for (T_1_3.num = T_1_1.num; ((T_1_5.num == 0) || ((T_1_5.num > 0)? (T_1_3.num <= T_1_4.num) : (T_1_3.num >= T_1_4.num))); T_1_3.num += T_1_5.num) {
+        for (T_1_3.num = T_1_1.num; ((T_1_5.num == 0) || ((T_1_5.num > 0)? (T_1_3.num <= T_1_4.num) : (T_1_3.num >= T_1_4.num))); __builtin_add_overflow(T_1_3.num, T_1_5.num, &T_1_3.num) ? (T_1_5.num = 1, T_1_3.num = 1, T_1_4.num = 0) : 0) {
             i.num = T_1_3.num;
 
   LINE(330);
@@ -1693,9 +1671,7 @@ CLUREF size;
     CLUREF T_1_1;
     CLUREF T_1_2;
     T_1_1.num = e.vec->data[19];
-    T_1_2.num = T_1_1.num - 1;
-     if ((T_1_2.num >= 0 && T_1_1.num < 0 && (-1) < 0) || 
-         (T_1_2.num <= 0 && T_1_1.num > 0 && (-1) > 0)) {
+    if (__builtin_sub_overflow(T_1_1.num, 1, &T_1_2.num)) {
         err = ERR_overflow;
         goto ex_0;}
     e.vec->data[19]  = T_1_2.num;
@@ -3149,14 +3125,12 @@ CLUREF *ret_1;
         CLUREF T_2_4;
         CLUREF T_2_5;
             T_2_1.num = loops.array->ext_size;
-            T_2_2.num = T_2_1.num - 1;
-             if ((T_2_2.num >= 0 && T_2_1.num < 0 && (-1) < 0) || 
-                 (T_2_2.num <= 0 && T_2_1.num > 0 && (-1) > 0)) {
+            if (__builtin_sub_overflow(T_2_1.num, 1, &T_2_2.num)) {
                 err = ERR_overflow;
                 goto ex_0;}
             T_2_4.num = 1;
             T_2_5.num = -1;
-            for (T_2_3.num = T_2_2.num; ((T_2_5.num == 0) || ((T_2_5.num > 0)? (T_2_3.num <= T_2_4.num) : (T_2_3.num >= T_2_4.num))); T_2_3.num += T_2_5.num) {
+            for (T_2_3.num = T_2_2.num; ((T_2_5.num == 0) || ((T_2_5.num > 0)? (T_2_3.num <= T_2_4.num) : (T_2_3.num >= T_2_4.num))); __builtin_add_overflow(T_2_3.num, T_2_5.num, &T_2_3.num) ? (T_2_5.num = 1, T_2_3.num = 1, T_2_4.num = 0) : 0) {
                 i.num = T_2_3.num;
 
   LINE(490);
@@ -5237,7 +5211,7 @@ CLUREF xs;
         T_1_1.num = loops.array->ext_size;
         T_1_3.num = 1;
         T_1_4.num = -1;
-        for (T_1_2.num = T_1_1.num; ((T_1_4.num == 0) || ((T_1_4.num > 0)? (T_1_2.num <= T_1_3.num) : (T_1_2.num >= T_1_3.num))); T_1_2.num += T_1_4.num) {
+        for (T_1_2.num = T_1_1.num; ((T_1_4.num == 0) || ((T_1_4.num > 0)? (T_1_2.num <= T_1_3.num) : (T_1_2.num >= T_1_3.num))); __builtin_add_overflow(T_1_2.num, T_1_4.num, &T_1_2.num) ? (T_1_4.num = 1, T_1_2.num = 1, T_1_3.num = 0) : 0) {
             i.num = T_1_2.num;
 
   LINE(748);

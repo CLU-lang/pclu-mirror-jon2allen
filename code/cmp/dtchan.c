@@ -274,18 +274,14 @@ CLUREF *ret_1;
     CLUREF T_1_4;
     CLUREF T_1_5;
     T_1_1.num = dc.vec->data[0];
-    T_1_2.num = z.num + 7;
-     if ((T_1_2.num > 0 && z.num < 0 && 7 < 0) || 
-         (T_1_2.num < 0 && z.num > 0 && 7 > 0)) {
+    if (__builtin_add_overflow(z.num, 7, &T_1_2.num)) {
         err = ERR_overflow;
         goto ex_0;}
     err = intOPdiv(T_1_2, CLU_4, &T_1_3);
     if (err != ERR_ok) goto ex_0;
     err = intOPmul(T_1_3, CLU_4, &T_1_4);
     if (err != ERR_ok) goto ex_0;
-    T_1_5.num = T_1_1.num + T_1_4.num;
-     if ((T_1_5.num > 0 && T_1_1.num < 0 && T_1_4.num < 0) || 
-         (T_1_5.num < 0 && T_1_1.num > 0 && T_1_4.num > 0)) {
+    if (__builtin_add_overflow(T_1_1.num, T_1_4.num, &T_1_5.num)) {
         err = ERR_overflow;
         goto ex_0;}
     dc.vec->data[0]  = T_1_5.num;
@@ -365,9 +361,7 @@ CLUREF *ret_1;
   LINE(71);
     {
     CLUREF T_1_1;
-    T_1_1.num = index.num + 1;
-     if ((T_1_1.num > 0 && index.num < 0 && 1 < 0) || 
-         (T_1_1.num < 0 && index.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(index.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;}
     index.num = T_1_1.num;
@@ -461,9 +455,7 @@ CLUREF *ret_1;
             {CLUREF T_2_1;
             CLUREF T_2_2;
             T_2_1.num = 2048;
-            T_2_2.num = T_2_1.num - index.num;
-             if ((T_2_2.num >= 0 && T_2_1.num < 0 && (-index.num) < 0) || 
-                 (T_2_2.num <= 0 && T_2_1.num > 0 && (-index.num) > 0)) {
+            if (__builtin_sub_overflow(T_2_1.num, index.num, &T_2_2.num)) {
                 err = ERR_overflow;
                 goto ex_0;}
             cnt.num = T_2_2.num;
@@ -489,9 +481,7 @@ CLUREF *ret_1;
             {
             CLUREF T_3_1;
             CLUREF T_3_2;
-            T_3_1.num = z.num + 3;
-             if ((T_3_1.num > 0 && z.num < 0 && 3 < 0) || 
-                 (T_3_1.num < 0 && z.num > 0 && 3 > 0)) {
+            if (__builtin_add_overflow(z.num, 3, &T_3_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;}
             err = intOPdiv(T_3_1, CLU_4, &T_3_2);
@@ -512,9 +502,7 @@ CLUREF *ret_1;
         CLUREF T_2_2;
         err = intOPmul(index, CLU_4, &T_2_1);
         if (err != ERR_ok) goto ex_0;
-        T_2_2.num = T_2_1.num + 1;
-         if ((T_2_2.num > 0 && T_2_1.num < 0 && 1 < 0) || 
-             (T_2_2.num < 0 && T_2_1.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(T_2_1.num, 1, &T_2_2.num)) {
             err = ERR_overflow;
             goto ex_0;}
         err = _wordvecOPmove_b2w(chars, i, p, T_2_2, moved);
@@ -524,9 +512,7 @@ CLUREF *ret_1;
   LINE(93);
         {
         CLUREF T_2_1;
-        T_2_1.num = z.num - moved.num;
-         if ((T_2_1.num >= 0 && z.num < 0 && (-moved.num) < 0) || 
-             (T_2_1.num <= 0 && z.num > 0 && (-moved.num) > 0)) {
+        if (__builtin_sub_overflow(z.num, moved.num, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;}
         z.num = T_2_1.num;
@@ -535,9 +521,7 @@ CLUREF *ret_1;
   LINE(94);
         {
         CLUREF T_2_1;
-        T_2_1.num = i.num + moved.num;
-         if ((T_2_1.num > 0 && i.num < 0 && moved.num < 0) || 
-             (T_2_1.num < 0 && i.num > 0 && moved.num > 0)) {
+        if (__builtin_add_overflow(i.num, moved.num, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;}
         i.num = T_2_1.num;
@@ -546,9 +530,7 @@ CLUREF *ret_1;
   LINE(95);
         {
         CLUREF T_2_1;
-        T_2_1.num = index.num + cnt.num;
-         if ((T_2_1.num > 0 && index.num < 0 && cnt.num < 0) || 
-             (T_2_1.num < 0 && index.num > 0 && cnt.num > 0)) {
+        if (__builtin_add_overflow(index.num, cnt.num, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;}
         index.num = T_2_1.num;
@@ -593,9 +575,7 @@ CLUREF *ret_1;
   LINE(100);
                 {
                 CLUREF T_4_1;
-                T_4_1.num = i.num - 1;
-                 if ((T_4_1.num >= 0 && i.num < 0 && (-1) < 0) || 
-                     (T_4_1.num <= 0 && i.num > 0 && (-1) > 0)) {
+                if (__builtin_sub_overflow(i.num, 1, &T_4_1.num)) {
                     err = ERR_overflow;
                     goto ex_0;}
                 err = _wordvecOPwstore(p, T_4_1, CLU_0);
@@ -614,9 +594,7 @@ CLUREF *ret_1;
   LINE(102);
                     {
                     CLUREF T_5_1;
-                    T_5_1.num = i.num - 2;
-                     if ((T_5_1.num >= 0 && i.num < 0 && (-2) < 0) || 
-                         (T_5_1.num <= 0 && i.num > 0 && (-2) > 0)) {
+                    if (__builtin_sub_overflow(i.num, 2, &T_5_1.num)) {
                         err = ERR_overflow;
                         goto ex_0;}
                     err = _wordvecOPbstore(p, T_5_1, CLU_0);
@@ -721,16 +699,12 @@ CLUREF *ret_1;
     CLUREF T_1_3;
     CLUREF T_1_4;
     T_1_1.num = dc.vec->data[0];
-    T_1_2.num = z.num + 1;
-     if ((T_1_2.num > 0 && z.num < 0 && 1 < 0) || 
-         (T_1_2.num < 0 && z.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(z.num, 1, &T_1_2.num)) {
         err = ERR_overflow;
         goto ex_0;}
     err = intOPmul(CLU_4, T_1_2, &T_1_3);
     if (err != ERR_ok) goto ex_0;
-    T_1_4.num = T_1_1.num + T_1_3.num;
-     if ((T_1_4.num > 0 && T_1_1.num < 0 && T_1_3.num < 0) || 
-         (T_1_4.num < 0 && T_1_1.num > 0 && T_1_3.num > 0)) {
+    if (__builtin_add_overflow(T_1_1.num, T_1_3.num, &T_1_4.num)) {
         err = ERR_overflow;
         goto ex_0;}
     dc.vec->data[0]  = T_1_4.num;
@@ -810,9 +784,7 @@ CLUREF *ret_1;
   LINE(128);
     {
     CLUREF T_1_1;
-    T_1_1.num = index.num + 1;
-     if ((T_1_1.num > 0 && index.num < 0 && 1 < 0) || 
-         (T_1_1.num < 0 && index.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(index.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;}
     index.num = T_1_1.num;
@@ -892,9 +864,7 @@ CLUREF *ret_1;
   LINE(141);
             {
             CLUREF T_2_1;
-            T_2_1.num = index.num + 1;
-             if ((T_2_1.num > 0 && index.num < 0 && 1 < 0) || 
-                 (T_2_1.num < 0 && index.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(index.num, 1, &T_2_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;}
             index.num = T_2_1.num;
@@ -1025,16 +995,12 @@ CLUREF *ret_1;
     CLUREF T_1_3;
     CLUREF T_1_4;
     T_1_1.num = dc.vec->data[0];
-    T_1_2.num = z.num + 1;
-     if ((T_1_2.num > 0 && z.num < 0 && 1 < 0) || 
-         (T_1_2.num < 0 && z.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(z.num, 1, &T_1_2.num)) {
         err = ERR_overflow;
         goto ex_0;}
     err = intOPmul(CLU_4, T_1_2, &T_1_3);
     if (err != ERR_ok) goto ex_0;
-    T_1_4.num = T_1_1.num + T_1_3.num;
-     if ((T_1_4.num > 0 && T_1_1.num < 0 && T_1_3.num < 0) || 
-         (T_1_4.num < 0 && T_1_1.num > 0 && T_1_3.num > 0)) {
+    if (__builtin_add_overflow(T_1_1.num, T_1_3.num, &T_1_4.num)) {
         err = ERR_overflow;
         goto ex_0;}
     dc.vec->data[0]  = T_1_4.num;
@@ -1114,9 +1080,7 @@ CLUREF *ret_1;
   LINE(171);
     {
     CLUREF T_1_1;
-    T_1_1.num = index.num + 1;
-     if ((T_1_1.num > 0 && index.num < 0 && 1 < 0) || 
-         (T_1_1.num < 0 && index.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(index.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;}
     index.num = T_1_1.num;
@@ -1200,9 +1164,7 @@ CLUREF *ret_1;
   LINE(184);
             {
             CLUREF T_2_1;
-            T_2_1.num = index.num + 1;
-             if ((T_2_1.num > 0 && index.num < 0 && 1 < 0) || 
-                 (T_2_1.num < 0 && index.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(index.num, 1, &T_2_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;}
             index.num = T_2_1.num;
@@ -1305,9 +1267,7 @@ CLUREF *ret_1;
     CLUREF T_1_1;
     CLUREF T_1_2;
     T_1_1.num = dc.vec->data[0];
-    T_1_2.num = T_1_1.num + 8;
-     if ((T_1_2.num > 0 && T_1_1.num < 0 && 8 < 0) || 
-         (T_1_2.num < 0 && T_1_1.num > 0 && 8 > 0)) {
+    if (__builtin_add_overflow(T_1_1.num, 8, &T_1_2.num)) {
         err = ERR_overflow;
         goto ex_0;}
     dc.vec->data[0]  = T_1_2.num;
@@ -1389,9 +1349,7 @@ CLUREF *ret_1;
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
-    T_1_1.num = index.num + 1;
-     if ((T_1_1.num > 0 && index.num < 0 && 1 < 0) || 
-         (T_1_1.num < 0 && index.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(index.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;}
     T_1_2.num = 16384;
@@ -1402,9 +1360,7 @@ CLUREF *ret_1;
   LINE(212);
     {
     CLUREF T_1_1;
-    T_1_1.num = index.num + 2;
-     if ((T_1_1.num > 0 && index.num < 0 && 2 < 0) || 
-         (T_1_1.num < 0 && index.num > 0 && 2 > 0)) {
+    if (__builtin_add_overflow(index.num, 2, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;}
     index.num = T_1_1.num;

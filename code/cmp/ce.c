@@ -1339,9 +1339,7 @@ CLUREF e;
     CLUREF T_1_1;
     CLUREF T_1_2;
     T_1_1.num = locals.e.vec->data[19];
-    T_1_2.num = T_1_1.num + 1;
-     if ((T_1_2.num > 0 && T_1_1.num < 0 && 1 < 0) || 
-         (T_1_2.num < 0 && T_1_1.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(T_1_1.num, 1, &T_1_2.num)) {
         locals.err = ERR_overflow;
         goto ex_0;}
     locals.e.vec->data[20]  = T_1_2.num;
@@ -1535,9 +1533,7 @@ CLUREF e;
     CLUREF T_1_1;
     CLUREF T_1_2;
     T_1_1.num = locals.e.vec->data[19];
-    T_1_2.num = T_1_1.num + 1;
-     if ((T_1_2.num > 0 && T_1_1.num < 0 && 1 < 0) || 
-         (T_1_2.num < 0 && T_1_1.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(T_1_1.num, 1, &T_1_2.num)) {
         locals.err = ERR_overflow;
         goto ex_0;}
     locals.e.vec->data[20]  = T_1_2.num;
@@ -1766,9 +1762,7 @@ CLUREF e;
     CLUREF T_1_1;
     CLUREF T_1_2;
     T_1_1.num = locals.e.vec->data[20];
-    T_1_2.num = T_1_1.num - 1;
-     if ((T_1_2.num >= 0 && T_1_1.num < 0 && (-1) < 0) || 
-         (T_1_2.num <= 0 && T_1_1.num > 0 && (-1) > 0)) {
+    if (__builtin_sub_overflow(T_1_1.num, 1, &T_1_2.num)) {
         locals.err = ERR_overflow;
         goto ex_0;}
     locals.e.vec->data[19]  = T_1_2.num;
@@ -3032,9 +3026,7 @@ CLUREF t;
     CLUREF T_1_1;
     CLUREF T_1_2;
     T_1_1.num = e.vec->data[20];
-    T_1_2.num = T_1_1.num + 1;
-     if ((T_1_2.num > 0 && T_1_1.num < 0 && 1 < 0) || 
-         (T_1_2.num < 0 && T_1_1.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(T_1_1.num, 1, &T_1_2.num)) {
         err = ERR_overflow;
         goto ex_0;}
     e.vec->data[20]  = T_1_2.num;
@@ -3539,9 +3531,7 @@ CLUREF *ret_1;
             {
             CLUREF T_2_1;
             CLUREF T_2_2;
-            T_2_1.num = index.num + add.num;
-             if ((T_2_1.num > 0 && index.num < 0 && add.num < 0) || 
-                 (T_2_1.num < 0 && index.num > 0 && add.num > 0)) {
+            if (__builtin_add_overflow(index.num, add.num, &T_2_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;}
             err = intOPmod(T_2_1, z, &T_2_2);
@@ -3628,9 +3618,7 @@ CLUREF *ret_1;
             if (err != ERR_ok) goto ex_0;
             err = hash(T_2_4, z, &T_2_5);
             if (err != ERR_ok) goto ex_0;
-            T_2_6.num = T_2_2.num + T_2_5.num;
-             if ((T_2_6.num > 0 && T_2_2.num < 0 && T_2_5.num < 0) || 
-                 (T_2_6.num < 0 && T_2_2.num > 0 && T_2_5.num > 0)) {
+            if (__builtin_add_overflow(T_2_2.num, T_2_5.num, &T_2_6.num)) {
                 err = ERR_overflow;
                 goto ex_0;}
             err = intOPmod(T_2_6, z, &T_2_7);
@@ -3688,9 +3676,7 @@ CLUREF *ret_1;
                     if (err != ERR_ok) goto ex_0;
                     err = intOPmul(T_3_2, T_3_4, &T_3_5);
                     if (err != ERR_ok) goto ex_0;
-                    T_3_6.num = index.num + T_3_5.num;
-                     if ((T_3_6.num > 0 && index.num < 0 && T_3_5.num < 0) || 
-                         (T_3_6.num < 0 && index.num > 0 && T_3_5.num > 0)) {
+                    if (__builtin_add_overflow(index.num, T_3_5.num, &T_3_6.num)) {
                         err = ERR_overflow;
                         goto ex_0;}
                     err = intOPmod(T_3_6, z, &T_3_7);
@@ -3760,9 +3746,7 @@ CLUREF *ret_1;
                     CLUREF T_3_4;
                     CLUREF T_3_5;
                     CLUREF T_3_6;
-                    T_3_1.num = i.num + 1;
-                     if ((T_3_1.num > 0 && i.num < 0 && 1 < 0) || 
-                         (T_3_1.num < 0 && i.num > 0 && 1 > 0)) {
+                    if (__builtin_add_overflow(i.num, 1, &T_3_1.num)) {
                         err = ERR_overflow;
                         goto ex_0;}
                     if (i.num < 1 || i.num > args.vec->size ) {
@@ -3773,9 +3757,7 @@ CLUREF *ret_1;
                     if (err != ERR_ok) goto ex_0;
                     err = intOPmul(T_3_1, T_3_3, &T_3_4);
                     if (err != ERR_ok) goto ex_0;
-                    T_3_5.num = index.num + T_3_4.num;
-                     if ((T_3_5.num > 0 && index.num < 0 && T_3_4.num < 0) || 
-                         (T_3_5.num < 0 && index.num > 0 && T_3_4.num > 0)) {
+                    if (__builtin_add_overflow(index.num, T_3_4.num, &T_3_5.num)) {
                         err = ERR_overflow;
                         goto ex_0;}
                     err = intOPmod(T_3_5, z, &T_3_6);
@@ -3802,9 +3784,7 @@ CLUREF *ret_1;
                     CLUREF T_3_4;
                     CLUREF T_3_5;
                     CLUREF T_3_6;
-                    T_3_1.num = i.num + 4;
-                     if ((T_3_1.num > 0 && i.num < 0 && 4 < 0) || 
-                         (T_3_1.num < 0 && i.num > 0 && 4 > 0)) {
+                    if (__builtin_add_overflow(i.num, 4, &T_3_1.num)) {
                         err = ERR_overflow;
                         goto ex_0;}
                     if (i.num < 1 || i.num > vals.vec->size ) {
@@ -3815,9 +3795,7 @@ CLUREF *ret_1;
                     if (err != ERR_ok) goto ex_0;
                     err = intOPmul(T_3_1, T_3_3, &T_3_4);
                     if (err != ERR_ok) goto ex_0;
-                    T_3_5.num = index.num + T_3_4.num;
-                     if ((T_3_5.num > 0 && index.num < 0 && T_3_4.num < 0) || 
-                         (T_3_5.num < 0 && index.num > 0 && T_3_4.num > 0)) {
+                    if (__builtin_add_overflow(index.num, T_3_4.num, &T_3_5.num)) {
                         err = ERR_overflow;
                         goto ex_0;}
                     err = intOPmod(T_3_5, z, &T_3_6);
@@ -3882,17 +3860,13 @@ CLUREF *ret_1;
                     if (err != ERR_ok) goto ex_0;
                     err = hash(T_3_2, z, &T_3_3);
                     if (err != ERR_ok) goto ex_0;
-                    T_3_4.num = 1 + T_3_3.num;
-                     if ((T_3_4.num > 0 && 1 < 0 && T_3_3.num < 0) || 
-                         (T_3_4.num < 0 && 1 > 0 && T_3_3.num > 0)) {
+                    if (__builtin_add_overflow(1, T_3_3.num, &T_3_4.num)) {
                         err = ERR_overflow;
                         goto ex_0;}
                     T_3_5.num = xx.vec->data[1];
                     err = hash_exprs(T_3_5, z, &T_3_6);
                     if (err != ERR_ok) goto ex_0;
-                    T_3_7.num = T_3_4.num + T_3_6.num;
-                     if ((T_3_7.num > 0 && T_3_4.num < 0 && T_3_6.num < 0) || 
-                         (T_3_7.num < 0 && T_3_4.num > 0 && T_3_6.num > 0)) {
+                    if (__builtin_add_overflow(T_3_4.num, T_3_6.num, &T_3_7.num)) {
                         err = ERR_overflow;
                         goto ex_0;}
                     index.num = T_3_7.num;
@@ -3917,9 +3891,7 @@ CLUREF *ret_1;
                     T_3_3.num = xx.vec->data[0];
                     err = hash(T_3_3, z, &T_3_4);
                     if (err != ERR_ok) goto ex_0;
-                    T_3_5.num = T_3_2.num + T_3_4.num;
-                     if ((T_3_5.num > 0 && T_3_2.num < 0 && T_3_4.num < 0) || 
-                         (T_3_5.num < 0 && T_3_2.num > 0 && T_3_4.num > 0)) {
+                    if (__builtin_add_overflow(T_3_2.num, T_3_4.num, &T_3_5.num)) {
                         err = ERR_overflow;
                         goto ex_0;}
                     index.num = T_3_5.num;
@@ -3937,9 +3909,7 @@ CLUREF *ret_1;
                     CLUREF T_3_2;
                     err = typespecOPget_id(xx, &T_3_1);
                     if (err != ERR_ok) goto ex_0;
-                    T_3_2.num = 1 + T_3_1.num;
-                     if ((T_3_2.num > 0 && 1 < 0 && T_3_1.num < 0) || 
-                         (T_3_2.num < 0 && 1 > 0 && T_3_1.num > 0)) {
+                    if (__builtin_add_overflow(1, T_3_1.num, &T_3_2.num)) {
                         err = ERR_overflow;
                         goto ex_0;}
                     index.num = T_3_2.num;

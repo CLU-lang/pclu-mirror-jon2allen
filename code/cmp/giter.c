@@ -376,9 +376,7 @@ CLUREF *ret_1;
   LINE(53);
     {
     CLUREF T_1_1;
-    T_1_1.num = ibOPcount.num + 1;
-     if ((T_1_1.num > 0 && ibOPcount.num < 0 && 1 < 0) || 
-         (T_1_1.num < 0 && ibOPcount.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(ibOPcount.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;}
     ibOPcount.num = T_1_1.num;
@@ -563,9 +561,7 @@ CLUREF id;
   LINE(79);
                 {
                 CLUREF T_3_1;
-                T_3_1.num = index.num + 1;
-                 if ((T_3_1.num > 0 && index.num < 0 && 1 < 0) || 
-                     (T_3_1.num < 0 && index.num > 0 && 1 > 0)) {
+                if (__builtin_add_overflow(index.num, 1, &T_3_1.num)) {
                     err = ERR_overflow;
                     goto ex_0;}
                 index.num = T_3_1.num;
@@ -758,9 +754,7 @@ CLUREF index;
                     CLUREF T_3_3;
                     T_3_1.num = this_d.vec->data[0];
                     T_3_2.num = T_3_1.vec->size;
-                    T_3_3.num = iv_count.num + T_3_2.num;
-                     if ((T_3_3.num > 0 && iv_count.num < 0 && T_3_2.num < 0) || 
-                         (T_3_3.num < 0 && iv_count.num > 0 && T_3_2.num > 0)) {
+                    if (__builtin_add_overflow(iv_count.num, T_3_2.num, &T_3_3.num)) {
                         err = ERR_overflow;
                         goto ex_0;}
                     iv_count.num = T_3_3.num;
@@ -778,7 +772,7 @@ CLUREF index;
     CLUREF T_1_1;
     CLUREF T_1_2;
         T_1_2.num = iv_count.num;
-        for (T_1_1.num = 1; T_1_1.num <= T_1_2.num; T_1_1.num++) {
+        for (T_1_1.num = 1; T_1_1.num <= T_1_2.num; (T_1_1.num == T_1_2.num) ? (T_1_1.num = 1, T_1_2.num = 0) : T_1_1.num++) {
             each_i.num = T_1_1.num;
 
   LINE(118);
@@ -816,7 +810,7 @@ CLUREF index;
     CLUREF T_1_1;
     CLUREF T_1_2;
         T_1_2.num = iv_count.num;
-        for (T_1_1.num = 1; T_1_1.num <= T_1_2.num; T_1_1.num++) {
+        for (T_1_1.num = 1; T_1_1.num <= T_1_2.num; (T_1_1.num == T_1_2.num) ? (T_1_1.num = 1, T_1_2.num = 0) : T_1_1.num++) {
             each_i.num = T_1_1.num;
 
   LINE(123);
@@ -870,7 +864,7 @@ CLUREF index;
             CLUREF T_2_1;
             CLUREF T_2_2;
                 T_2_2.num = iv_count.num;
-                for (T_2_1.num = 1; T_2_1.num <= T_2_2.num; T_2_1.num++) {
+                for (T_2_1.num = 1; T_2_1.num <= T_2_2.num; (T_2_1.num == T_2_2.num) ? (T_2_1.num = 1, T_2_2.num = 0) : T_2_1.num++) {
                     each_i.num = T_2_1.num;
 
   LINE(134);
@@ -960,9 +954,7 @@ CLUREF index;
   LINE(143);
                             {
                             CLUREF T_4_1;
-                            T_4_1.num = i.num + 1;
-                             if ((T_4_1.num > 0 && i.num < 0 && 1 < 0) || 
-                                 (T_4_1.num < 0 && i.num > 0 && 1 > 0)) {
+                            if (__builtin_add_overflow(i.num, 1, &T_4_1.num)) {
                                 err = ERR_overflow;
                                 goto ex_0;}
                             i.num = T_4_1.num;
@@ -2234,9 +2226,7 @@ errcode loop_contextOPenter_while()
   LINE(379);
     {
     CLUREF T_1_1;
-    T_1_1.num = loop_contextOPwhile_count.num + 1;
-     if ((T_1_1.num > 0 && loop_contextOPwhile_count.num < 0 && 1 < 0) || 
-         (T_1_1.num < 0 && loop_contextOPwhile_count.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(loop_contextOPwhile_count.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;}
     loop_contextOPwhile_count.num = T_1_1.num;
@@ -2300,9 +2290,7 @@ errcode loop_contextOPenter_inline_for()
   LINE(388);
     {
     CLUREF T_1_1;
-    T_1_1.num = loop_contextOPinline_for_count.num + 1;
-     if ((T_1_1.num > 0 && loop_contextOPinline_for_count.num < 0 && 1 < 0) || 
-         (T_1_1.num < 0 && loop_contextOPinline_for_count.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(loop_contextOPinline_for_count.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;}
     loop_contextOPinline_for_count.num = T_1_1.num;
