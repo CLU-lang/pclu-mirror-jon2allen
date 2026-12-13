@@ -1294,6 +1294,9 @@ CLUREF temp_str, temp_st2, tag, value, size, ans;
 	err = pstreamOPstart(pst, temp_str, &ans);
 	if (err != ERR_ok) resignal(err);
 	if (ans.tf == false) {
+		/* close with ">", as oneof does */
+		err = stringOPcons(">", CLU_1, CLU_1, &temp_str);
+		if (err != ERR_ok) resignal(err);
 		err = pstreamOPstop(pst, temp_str, &ans);
 		if (err != ERR_ok) resignal(err);
 		signal(ERR_ok);
