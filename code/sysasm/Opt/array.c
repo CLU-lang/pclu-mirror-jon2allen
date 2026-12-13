@@ -329,15 +329,27 @@ CLUREF a, low;
 errcode arrayOPtrim(a, low, size)    /* signals bounds, negative_size */
 CLUREF a, low, size;
 {
+long drop, keep, i;
+
 #ifdef DEBUG_ARRAY
 	check_RI(a);
 #endif
-	if (low.num < a.array->ext_low) signal(ERR_bounds);
-	if (size.num > a.array->ext_size) signal(ERR_bounds);
+	/* a gets the low bound low and the size min(size, high - low + 1) */
+	if (low.num < a.array->ext_low ||
+	    (unsigned long)low.num - (unsigned long)a.array->ext_low > (unsigned long)a.array->ext_size)
+		signal(ERR_bounds);
 	if (size.num < 0) signal(ERR_negative_size);
+	drop = low.num - a.array->ext_low;
+	keep = a.array->ext_size - drop;
+	if (size.num < keep) keep = size.num;
+	for (i = 0; i < drop; i++)			/* enhance gc */
+		a.array->store->data[a.array->int_low + i] = 0;
+	for (i = drop + keep; i < a.array->ext_size; i++)
+		a.array->store->data[a.array->int_low + i] = 0;
+	a.array->int_low += drop;
 	a.array->ext_low = low.num;
-	if (size.num < a.array->ext_size) a.array->ext_size = size.num;
-	a.array->ext_high = low.num + size.num - 1;
+	a.array->ext_size = keep;
+	a.array->ext_high = low.num + keep - 1;
 #ifdef DEBUG_ARRAY
 	check_RI(a);
 #endif
