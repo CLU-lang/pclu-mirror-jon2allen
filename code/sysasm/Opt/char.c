@@ -229,7 +229,7 @@ CLUREF temp;
         err = istreamOPgeti(ist, &temp);
         if (err == ERR_not_possible || err == ERR_end_of_file) signal(err);
         if (err != ERR_ok) resignal(err);
-        if (temp.num < 256) {
+        if (temp.num >= 0 && temp.num < 256) {
                 ans->num = temp.num;
                 signal(ERR_ok);
                 }

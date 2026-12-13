@@ -1333,6 +1333,18 @@ CLUREF temp_str, temp_st2, tag, value, size, ans;
 	signal(ERR_ok);
 	}
 
+/* The number of fields of the selector type whose operation this is: the
+   table of field operations ends with a null entry (see new_selector.c). */
+static long field_count(table)
+CLUSELPROC *table;
+{
+long n;
+
+	for (n = 0; table[n] != 0; n++)
+		;
+	return n;
+	}
+
 errcode variantOPencode(vnt, ist)
 CLUREF vnt, ist;
 {
@@ -1343,7 +1355,8 @@ CLUREF tag, value;
 	tag.num = vnt.cell->tag;
 	value.num = vnt.cell->value;
 	err = istreamOPputi(ist, tag);
-	if (err != ERR_ok) resignal(ERR_ok);
+	if (err == ERR_not_possible) signal(err);
+	if (err != ERR_ok) resignal(err);
 	CUR_PROC_VAR.proc = (CLUPROC)table[vnt.cell->tag - 1];
 	err = table[vnt.cell->tag - 1]->proc(value, ist);
 	if (err == ERR_not_possible) signal(err);
@@ -1359,7 +1372,12 @@ CLUSELPROC *table = (CLUSELPROC*)CUR_PROC_VAR.proc->op_owns->info; /* ptr to dec
 CLUREF tag, value, temp;
 
 	err = istreamOPgeti(ist, &tag);
-	if (err != ERR_ok) resignal(ERR_ok);
+	if (err == ERR_not_possible || err == ERR_end_of_file) signal(err);
+	if (err != ERR_ok) resignal(err);
+	if (tag.num < 1 || tag.num > field_count(table)) {
+		elist[0].str = bad_format_STRING;
+		signal(ERR_not_possible);
+		}
 
 	/* error checking on tag value */
 

@@ -1301,6 +1301,18 @@ CLUREF temp_oneof, temp_seq, sz, tag;
 	signal(ERR_ok);
 	}
 
+/* The number of fields of the selector type whose operation this is: the
+   table of field operations ends with a null entry (see new_selector.c). */
+static long field_count(table)
+CLUSELPROC *table;
+{
+long n;
+
+	for (n = 0; table[n] != 0; n++)
+		;
+	return n;
+	}
+
 errcode oneofOPencode(one, ist)
 CLUREF one, ist;
 {
@@ -1310,7 +1322,8 @@ CLUREF temp;
 
 	temp.num = one.cell->tag;
 	err = istreamOPputi(ist, temp);
-	if (err != ERR_ok) resignal(ERR_ok);
+	if (err == ERR_not_possible) signal(err);
+	if (err != ERR_ok) resignal(err);
 	temp.num = one.cell->value;
 	CUR_PROC_VAR.proc = (CLUPROC)table[one.cell->tag - 1];
 	err = table[one.cell->tag - 1]->proc(temp, ist);
@@ -1327,7 +1340,12 @@ CLUSELPROC *table = (CLUSELPROC*)CUR_PROC_VAR.proc->op_owns->info; /* ptr to dec
 CLUREF tag, val, temp;
 
 	err = istreamOPgeti(ist, &tag);
-	if (err != ERR_ok) resignal(ERR_ok);
+	if (err == ERR_not_possible || err == ERR_end_of_file) signal(err);
+	if (err != ERR_ok) resignal(err);
+	if (tag.num < 1 || tag.num > field_count(table)) {
+		elist[0].str = bad_format_STRING;
+		signal(ERR_not_possible);
+		}
 
 	/* error checking on tag value */
 
