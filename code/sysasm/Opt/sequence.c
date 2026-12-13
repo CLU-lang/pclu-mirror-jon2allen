@@ -749,6 +749,10 @@ CLUREF elt, temp, size;
 	if (err == ERR_end_of_file) signal(err);
 	if (err == ERR_not_possible) signal(err);
 	if (err != ERR_ok) resignal(err);
+	if (size.num < 0) {
+		elist[0].str = bad_format_STRING;
+		signal(ERR_not_possible);
+		}
 
 	err = sequenceOPnew2(size, &temp);
 	if (err != ERR_ok) resignal(err);
@@ -762,6 +766,7 @@ CLUREF elt, temp, size;
 		CUR_PROC_VAR.proc = table->decode.fcn;
 		err = table->decode.fcn->proc(ist, &elt);
 		if (err == ERR_not_possible) signal(err);
+		if (err == ERR_end_of_file) signal(err);
 		if (err != ERR_ok) resignal(err);
 		temp.vec->data[i] = elt.num;
 		}

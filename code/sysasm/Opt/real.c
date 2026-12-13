@@ -49,6 +49,8 @@ static char rcsid[] = "$Header: /pm/src/site/pclu/code/base/RCS/real.c,v 1.8 91/
 extern errcode realOPprint();
 
 #include <errno.h>
+#include <stdint.h>
+#include <string.h>
 extern double pow();
 extern double drem();
 extern double logb();
@@ -330,8 +332,13 @@ errcode realOPencode(r, ist)
 CLUREF r, ist;
 {
 errcode err;
+int32_t bits;
+CLUREF w;
 
-	err = istreamOPputi(ist, r);
+	/* the bits of the real as a signed 32-bit int, the same on every int width */
+	memcpy(&bits, &r.real, sizeof bits);
+	w.num = bits;
+	err = istreamOPputi(ist, w);
 	if (err == ERR_not_possible) signal(err);
 	if (err != ERR_ok) resignal(err);
 	signal(ERR_ok);
@@ -341,11 +348,20 @@ errcode realOPdecode(ist, ans)
 CLUREF ist, *ans;
 {
 errcode err;
+int32_t bits;
+CLUREF w, r;
 
-	err = istreamOPgeti(ist, ans);
+	err = istreamOPgeti(ist, &w);
 	if (err == ERR_not_possible || err == ERR_end_of_file) signal(err);
 	if (err != ERR_ok) resignal(err);
-/* add a sanity check here??? */
+	if (w.num != (long)(int32_t)w.num) {
+		elist[0].str = bad_format_STRING;
+		signal(ERR_not_possible);
+		}
+	bits = (int32_t)w.num;
+	r.num = 0;
+	memcpy(&r.real, &bits, sizeof bits);
+	*ans = r;
 	signal(ERR_ok);
 	}
 

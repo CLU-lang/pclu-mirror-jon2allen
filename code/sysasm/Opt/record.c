@@ -646,6 +646,18 @@ CLUREF e1;
 	signal(ERR_ok);
 	}
 
+/* The number of fields of the selector type whose operation this is: the
+   table of field operations ends with a null entry (see new_selector.c). */
+static long field_count(table)
+CLUSELPROC *table;
+{
+long n;
+
+	for (n = 0; table[n] != 0; n++)
+		;
+	return n;
+	}
+
 errcode recordOPdecode(ist, ans)
 CLUREF ist, *ans;
 {
@@ -658,6 +670,10 @@ CLUREF temp, size;
         if (err == ERR_not_possible) signal(err);
         if (err == ERR_end_of_file) signal(err);
         if (err != ERR_ok) resignal(err);
+	if (size.num != field_count(table)) {
+		elist[0].str = bad_format_STRING;
+		signal(ERR_not_possible);
+		}
 	err = recordOPnew(size, &temp);
 	if (err != ERR_ok) resignal(err);
 	for (i = 0; i < temp.vec->size; i++) {

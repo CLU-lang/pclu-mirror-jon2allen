@@ -147,7 +147,8 @@ if (init == false) {
 				nfields*sizeof(char*), &temp_op_owns);
 			}
 		else {
-			clu_alloc(UNIT + nfields*sizeof(CLUPROC), 
+			/* one more entry, left null, ends the table */
+			clu_alloc(UNIT + (nfields + 1)*sizeof(CLUPROC), 
 				&temp_op_owns);
 			}
 

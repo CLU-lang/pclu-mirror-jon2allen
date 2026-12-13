@@ -966,13 +966,13 @@ CLUREF elt, temp;
         if (err == ERR_end_of_file) signal(err);
         if (err == ERR_not_possible) signal(err);
         if (err != ERR_ok) resignal(err);
-	if (size.num > (long)MAX_ARR_SIZE) {
+	if (size.num < 0 || size.num > (long)MAX_ARR_SIZE) {
 		elist[0].str = bad_format_STRING;
-		signal(ERR_failure);
+		signal(ERR_not_possible);
 		}
-	if (size.num + low.num > (long)MAX_ARR_INDEX) {
+	if (low.num > (long)MAX_ARR_INDEX - size.num) {
 		elist[0].str = bad_format_STRING;
-		signal(ERR_failure);
+		signal(ERR_not_possible);
 		}
 /*
         err = istreamOPgeti(ist, &predict);
