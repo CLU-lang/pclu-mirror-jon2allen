@@ -1,18 +1,4 @@
-
 /* Copyright Massachusetts Institute of Technology 1990,1991 */
-
-#ifndef lint
-static char rcsid[] = "$Header: hash_int.c,v 1.2 91/06/06 13:54:18 dcurtis Exp $";
-#endif 
-/* $Log:	hash_int.c,v $
- * Revision 1.2  91/06/06  13:54:18  dcurtis
- * added copyright notice
- * 
- * Revision 1.1  91/02/04  23:21:28  mtv
- * Initial revision
- * 
- */
-
 
 /*						*/
 /*						*/
@@ -20,17 +6,25 @@ static char rcsid[] = "$Header: hash_int.c,v 1.2 91/06/06 13:54:18 dcurtis Exp $
 /*			hash_int		*/
 /*						*/
 
+/*
+ * hash_int(i, size): a hash value of the integer i in 0 .. |size| - 1 (0 if
+ * size is 0): the remainder of i divided by |size|, with i taken as an
+ * unsigned number of the width of an int.
+ */
+
 #include "pclu_err.h"
 #include "pclu_sys.h"
 
-errcode hash_int(i, j, ans)
-CLUREF i, j, *ans;
+errcode
+hash_int(CLUREF i, CLUREF j, CLUREF *ans)
 {
-	if (j.num == 0) {
-		ans->num = 0;
-		signal(ERR_ok);
-		}
-	ans->num = i.num % (unsigned) (j.num);
-        if (ans->num < 0) ans->num += j.num;          /* Added by MTV */
+    unsigned long m;
+
+    if (j.num == 0) {
+	ans->num = 0;
 	signal(ERR_ok);
-	}
+    }
+    m = j.num < 0 ? 0UL - (unsigned long)j.num : (unsigned long)j.num;
+    ans->num = (long)((unsigned long)i.num % m);
+    signal(ERR_ok);
+}
