@@ -83,7 +83,7 @@ CLUREF *ret_1;
     CLUREF T_2_3;
         T_2_2.num = 1;
         T_2_3.num = -1;
-        for (T_2_1.num = 100; ((T_2_3.num == 0) || ((T_2_3.num > 0)? (T_2_1.num <= T_2_2.num) : (T_2_1.num >= T_2_2.num))); T_2_1.num += T_2_3.num) {
+        for (T_2_1.num = 100; ((T_2_3.num == 0) || ((T_2_3.num > 0)? (T_2_1.num <= T_2_2.num) : (T_2_1.num >= T_2_2.num))); __builtin_add_overflow(T_2_1.num, T_2_3.num, &T_2_1.num) ? (T_2_3.num = 1, T_2_1.num = 1, T_2_2.num = 0) : 0) {
             i.num = T_2_1.num;
 
   LINE(14);

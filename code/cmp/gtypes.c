@@ -905,9 +905,7 @@ CLUREF *ret_1;
                 {
                 {
                 CLUREF T_3_1;
-                T_3_1.num = i.num - 1;
-                 if ((T_3_1.num >= 0 && i.num < 0 && (-1) < 0) || 
-                     (T_3_1.num <= 0 && i.num > 0 && (-1) > 0)) {
+                if (__builtin_sub_overflow(i.num, 1, &T_3_1.num)) {
                     err = ERR_overflow;
                     goto ex_0;}
                 ret_1->num = T_3_1.num;
@@ -1111,9 +1109,7 @@ errcode sigOPinit_known()
         {
         CLUREF T_3_1;
         CLUREF T_3_2;
-        T_3_1.num = pos3.num - 5;
-         if ((T_3_1.num >= 0 && pos3.num < 0 && (-5) < 0) || 
-             (T_3_1.num <= 0 && pos3.num > 0 && (-5) > 0)) {
+        if (__builtin_sub_overflow(pos3.num, 5, &T_3_1.num)) {
             err = ERR_overflow;
             goto ex_2;}
         err = stringOPsubstr(l2, CLU_5, T_3_1, &T_3_2);
@@ -1439,9 +1435,7 @@ errcode g_xrefOPsetup()
                     {
                         {CLUREF T_7_1;
                         CLUREF T_7_2;
-                        T_7_1.num = sz.num - 1;
-                         if ((T_7_1.num >= 0 && sz.num < 0 && (-1) < 0) || 
-                             (T_7_1.num <= 0 && sz.num > 0 && (-1) > 0)) {
+                        if (__builtin_sub_overflow(sz.num, 1, &T_7_1.num)) {
                             err = ERR_overflow;
                             goto ex_2;}
                         err = stringOPsubstr(l, CLU_1, T_7_1, &T_7_2);
@@ -1658,9 +1652,7 @@ CLUREF nm;
             {
             CLUREF T_3_1;
             CLUREF T_3_2;
-            T_3_1.num = loc_left.num - 1;
-             if ((T_3_1.num >= 0 && loc_left.num < 0 && (-1) < 0) || 
-                 (T_3_1.num <= 0 && loc_left.num > 0 && (-1) > 0)) {
+            if (__builtin_sub_overflow(loc_left.num, 1, &T_3_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;}
             err = stringOPsubstr(nm, CLU_1, T_3_1, &T_3_2);
@@ -1676,9 +1668,7 @@ CLUREF nm;
             CLUREF T_3_2;
             CLUREF T_3_3;
             CLUREF T_3_4;
-            T_3_1.num = loc_left.num - 1;
-             if ((T_3_1.num >= 0 && loc_left.num < 0 && (-1) < 0) || 
-                 (T_3_1.num <= 0 && loc_left.num > 0 && (-1) > 0)) {
+            if (__builtin_sub_overflow(loc_left.num, 1, &T_3_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;}
             err = stringOPsubstr(nm, CLU_1, T_3_1, &T_3_2);
@@ -1712,9 +1702,7 @@ CLUREF nm;
                 {
                 CLUREF T_4_1;
                 CLUREF T_4_2;
-                T_4_1.num = loc_left.num - 1;
-                 if ((T_4_1.num >= 0 && loc_left.num < 0 && (-1) < 0) || 
-                     (T_4_1.num <= 0 && loc_left.num > 0 && (-1) > 0)) {
+                if (__builtin_sub_overflow(loc_left.num, 1, &T_4_1.num)) {
                     err = ERR_overflow;
                     goto ex_0;}
                 err = stringOPsubstr(nm, CLU_1, T_4_1, &T_4_2);
@@ -1780,9 +1768,7 @@ CLUREF nm;
             {
             CLUREF T_4_1;
             CLUREF T_4_2;
-            T_4_1.num = sz.num - 1;
-             if ((T_4_1.num >= 0 && sz.num < 0 && (-1) < 0) || 
-                 (T_4_1.num <= 0 && sz.num > 0 && (-1) > 0)) {
+            if (__builtin_sub_overflow(sz.num, 1, &T_4_1.num)) {
                 err = ERR_overflow;
                 goto ex_2;}
             err = stringOPsubstr(l, CLU_1, T_4_1, &T_4_2);
@@ -2417,9 +2403,7 @@ CLUREF *ret_1;
     {
         {CLUREF T_1_1;
         CLUREF T_1_2;
-        T_1_1.num = off.num - 1;
-         if ((T_1_1.num >= 0 && off.num < 0 && (-1) < 0) || 
-             (T_1_1.num <= 0 && off.num > 0 && (-1) > 0)) {
+        if (__builtin_sub_overflow(off.num, 1, &T_1_1.num)) {
             err = ERR_overflow;
             goto ex_0;}
         err = stringOPsubstr(nm, CLU_1, T_1_1, &T_1_2);
@@ -2432,9 +2416,7 @@ CLUREF *ret_1;
     {
         {CLUREF T_1_1;
         CLUREF T_1_2;
-        T_1_1.num = off.num + externalizeOPsep_size.num;
-         if ((T_1_1.num > 0 && off.num < 0 && externalizeOPsep_size.num < 0) || 
-             (T_1_1.num < 0 && off.num > 0 && externalizeOPsep_size.num > 0)) {
+        if (__builtin_add_overflow(off.num, externalizeOPsep_size.num, &T_1_1.num)) {
             err = ERR_overflow;
             goto ex_0;}
         err = stringOPrest(nm, T_1_1, &T_1_2);

@@ -313,9 +313,7 @@ CLUREF *ret_1;
   LINE(45);
             {
             CLUREF T_3_1;
-            T_3_1.num = i.num + 1;
-             if ((T_3_1.num > 0 && i.num < 0 && 1 < 0) || 
-                 (T_3_1.num < 0 && i.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(i.num, 1, &T_3_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;}
             i.num = T_3_1.num;
@@ -326,9 +324,7 @@ CLUREF *ret_1;
   LINE(46);
         {
         CLUREF T_2_1;
-        T_2_1.num = i.num + 1;
-         if ((T_2_1.num > 0 && i.num < 0 && 1 < 0) || 
-             (T_2_1.num < 0 && i.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(i.num, 1, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;}
         i.num = T_2_1.num;
@@ -352,9 +348,7 @@ CLUREF *ret_1;
     {
         {CLUREF T_1_1;
         CLUREF T_1_2;
-        T_1_1.num = h.num - last.num;
-         if ((T_1_1.num >= 0 && h.num < 0 && (-last.num) < 0) || 
-             (T_1_1.num <= 0 && h.num > 0 && (-last.num) > 0)) {
+        if (__builtin_sub_overflow(h.num, last.num, &T_1_1.num)) {
             err = ERR_overflow;
             goto ex_0;}
         err = arrayOPpredict(CLU_1, T_1_1, &T_1_2);
@@ -366,9 +360,7 @@ CLUREF *ret_1;
   LINE(51);
     {
     CLUREF T_1_1;
-    T_1_1.num = last.num + 1;
-     if ((T_1_1.num > 0 && last.num < 0 && 1 < 0) || 
-         (T_1_1.num < 0 && last.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(last.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;}
     i.num = T_1_1.num;
@@ -400,9 +392,7 @@ CLUREF *ret_1;
   LINE(54);
         {
         CLUREF T_2_1;
-        T_2_1.num = i.num + 1;
-         if ((T_2_1.num > 0 && i.num < 0 && 1 < 0) || 
-             (T_2_1.num < 0 && i.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(i.num, 1, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;}
         i.num = T_2_1.num;
@@ -413,9 +403,7 @@ CLUREF *ret_1;
   LINE(56);
     {
     CLUREF T_1_1;
-    T_1_1.num = last.num - 1;
-     if ((T_1_1.num >= 0 && last.num < 0 && (-1) < 0) || 
-         (T_1_1.num <= 0 && last.num > 0 && (-1) > 0)) {
+    if (__builtin_sub_overflow(last.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;}
     err = arrayOPtrim(line, CLU_1, T_1_1);
@@ -1088,9 +1076,7 @@ CLUREF *ret_1;
   LINE(134);
         {
         CLUREF T_3_1;
-        T_3_1.num = beyond.num + 1;
-         if ((T_3_1.num > 0 && beyond.num < 0 && 1 < 0) || 
-             (T_3_1.num < 0 && beyond.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(beyond.num, 1, &T_3_1.num)) {
             err = ERR_overflow;
             goto ex_1;}
         beyond.num = T_3_1.num;
@@ -1135,9 +1121,7 @@ CLUREF *ret_1;
   LINE(139);
         {
         CLUREF T_2_1;
-        T_2_1.num = beyond.num - 1;
-         if ((T_2_1.num >= 0 && beyond.num < 0 && (-1) < 0) || 
-             (T_2_1.num <= 0 && beyond.num > 0 && (-1) > 0)) {
+        if (__builtin_sub_overflow(beyond.num, 1, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;}
         beyond.num = T_2_1.num;
@@ -1245,9 +1229,7 @@ CLUREF line;
                 CLUREF T_3_2;
                 CLUREF T_3_3;
                 CLUREF T_3_4;
-                T_3_1.num = i.num - 1;
-                 if ((T_3_1.num >= 0 && i.num < 0 && (-1) < 0) || 
-                     (T_3_1.num <= 0 && i.num > 0 && (-1) > 0)) {
+                if (__builtin_sub_overflow(i.num, 1, &T_3_1.num)) {
                     err = ERR_overflow;
                     goto ex_0;}
                 if (T_3_1.num < line.array->ext_low || T_3_1.num > line.array->ext_high ) {

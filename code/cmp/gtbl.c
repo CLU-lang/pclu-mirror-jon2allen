@@ -2562,13 +2562,11 @@ CLUREF *ret_1;
     CLUREF T_1_1;
     CLUREF T_1_2;
     CLUREF T_1_3;
-        T_1_1.num = low.num + 1;
-         if ((T_1_1.num > 0 && low.num < 0 && 1 < 0) || 
-             (T_1_1.num < 0 && low.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(low.num, 1, &T_1_1.num)) {
             err = ERR_overflow;
             goto ex_0;}
         T_1_3.num = size.num;
-        for (T_1_2.num = T_1_1.num; T_1_2.num <= T_1_3.num; T_1_2.num++) {
+        for (T_1_2.num = T_1_1.num; T_1_2.num <= T_1_3.num; (T_1_2.num == T_1_3.num) ? (T_1_2.num = 1, T_1_3.num = 0) : T_1_2.num++) {
             index.num = T_1_2.num;
 
   LINE(422);
@@ -4506,9 +4504,7 @@ CLUREF each_fl;
   LINE(743);
             {
             CLUREF T_2_1;
-            T_2_1.num = ind.num + 1;
-             if ((T_2_1.num > 0 && ind.num < 0 && 1 < 0) || 
-                 (T_2_1.num < 0 && ind.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(ind.num, 1, &T_2_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;}
             ind.num = T_2_1.num;
@@ -5152,9 +5148,7 @@ CLUREF *ret_1;
   LINE(820);
             {
             CLUREF T_3_1;
-            T_3_1.num = nth.num + 1;
-             if ((T_3_1.num > 0 && nth.num < 0 && 1 < 0) || 
-                 (T_3_1.num < 0 && nth.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(nth.num, 1, &T_3_1.num)) {
                 err = ERR_overflow;
                 goto ex_1;}
             nth.num = T_3_1.num;
@@ -5550,9 +5544,7 @@ CLUREF each_pb;
                                 CLUREF T_5_2;
                                 CLUREF T_5_3;
                                 CLUREF T_5_4;
-                                T_5_1.num = index.num - 1;
-                                 if ((T_5_1.num >= 0 && index.num < 0 && (-1) < 0) || 
-                                     (T_5_1.num <= 0 && index.num > 0 && (-1) > 0)) {
+                                if (__builtin_sub_overflow(index.num, 1, &T_5_1.num)) {
                                     err = ERR_overflow;
                                     goto ex_0;}
                                 err = intOPunparse(T_5_1, &T_5_2);
@@ -5647,9 +5639,7 @@ CLUREF each_pb;
                                 CLUREF T_5_2;
                                 CLUREF T_5_3;
                                 CLUREF T_5_4;
-                                T_5_1.num = index.num - 1;
-                                 if ((T_5_1.num >= 0 && index.num < 0 && (-1) < 0) || 
-                                     (T_5_1.num <= 0 && index.num > 0 && (-1) > 0)) {
+                                if (__builtin_sub_overflow(index.num, 1, &T_5_1.num)) {
                                     err = ERR_overflow;
                                     goto ex_0;}
                                 err = intOPunparse(T_5_1, &T_5_2);
@@ -5696,9 +5686,7 @@ CLUREF each_pb;
   LINE(886);
                         {
                         CLUREF T_4_1;
-                        T_4_1.num = index.num + 1;
-                         if ((T_4_1.num > 0 && index.num < 0 && 1 < 0) || 
-                             (T_4_1.num < 0 && index.num > 0 && 1 > 0)) {
+                        if (__builtin_add_overflow(index.num, 1, &T_4_1.num)) {
                             err = ERR_overflow;
                             goto ex_0;}
                         index.num = T_4_1.num;

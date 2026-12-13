@@ -434,9 +434,7 @@ errcode *iecode;
   LINE(50);
         {
         CLUREF T_3_1;
-        T_3_1.num = i.num + 1;
-         if ((T_3_1.num > 0 && i.num < 0 && 1 < 0) || 
-             (T_3_1.num < 0 && i.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(i.num, 1, &T_3_1.num)) {
             err = ERR_overflow;
             goto ex_1;}
         i.num = T_3_1.num;
@@ -542,23 +540,19 @@ CLUREF val;
         CLUREF T_3_4;
         CLUREF T_3_5;
             T_3_1.num = tbl.array->ext_high;
-            T_3_2.num = i.num + 1;
-             if ((T_3_2.num > 0 && i.num < 0 && 1 < 0) || 
-                 (T_3_2.num < 0 && i.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(i.num, 1, &T_3_2.num)) {
                 err = ERR_overflow;
                 goto ex_1;}
             T_3_4.num = T_3_2.num;
             T_3_5.num = -1;
-            for (T_3_3.num = T_3_1.num; ((T_3_5.num == 0) || ((T_3_5.num > 0)? (T_3_3.num <= T_3_4.num) : (T_3_3.num >= T_3_4.num))); T_3_3.num += T_3_5.num) {
+            for (T_3_3.num = T_3_1.num; ((T_3_5.num == 0) || ((T_3_5.num > 0)? (T_3_3.num <= T_3_4.num) : (T_3_3.num >= T_3_4.num))); __builtin_add_overflow(T_3_3.num, T_3_5.num, &T_3_3.num) ? (T_3_5.num = 1, T_3_3.num = 1, T_3_4.num = 0) : 0) {
                 j.num = T_3_3.num;
 
   LINE(65);
                 {
                 CLUREF T_4_1;
                 CLUREF T_4_2;
-                T_4_1.num = j.num - 1;
-                 if ((T_4_1.num >= 0 && j.num < 0 && (-1) < 0) || 
-                     (T_4_1.num <= 0 && j.num > 0 && (-1) > 0)) {
+                if (__builtin_sub_overflow(j.num, 1, &T_4_1.num)) {
                     err = ERR_overflow;
                     goto ex_1;}
                 if (T_4_1.num < tbl.array->ext_low || T_4_1.num > tbl.array->ext_high ) {
@@ -706,9 +700,7 @@ CLUREF *ret_1;
         {CLUREF T_1_1;
         CLUREF T_1_2;
         T_1_1.num = tbl.array->ext_low;
-        T_1_2.num = T_1_1.num - 1;
-         if ((T_1_2.num >= 0 && T_1_1.num < 0 && (-1) < 0) || 
-             (T_1_2.num <= 0 && T_1_1.num > 0 && (-1) > 0)) {
+        if (__builtin_sub_overflow(T_1_1.num, 1, &T_1_2.num)) {
             err = ERR_overflow;
             goto ex_0;}
         low.num = T_1_2.num;
@@ -720,9 +712,7 @@ CLUREF *ret_1;
         {CLUREF T_1_1;
         CLUREF T_1_2;
         T_1_1.num = tbl.array->ext_high;
-        T_1_2.num = T_1_1.num + 1;
-         if ((T_1_2.num > 0 && T_1_1.num < 0 && 1 < 0) || 
-             (T_1_2.num < 0 && T_1_1.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(T_1_1.num, 1, &T_1_2.num)) {
             err = ERR_overflow;
             goto ex_0;}
         high.num = T_1_2.num;
@@ -737,9 +727,7 @@ CLUREF *ret_1;
         {
             {CLUREF T_2_1;
             CLUREF T_2_2;
-            T_2_1.num = low.num + high.num;
-             if ((T_2_1.num > 0 && low.num < 0 && high.num < 0) || 
-                 (T_2_1.num < 0 && low.num > 0 && high.num > 0)) {
+            if (__builtin_add_overflow(low.num, high.num, &T_2_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;}
             err = intOPdiv(T_2_1, CLU_2, &T_2_2);
@@ -825,9 +813,7 @@ CLUREF *ret_1;
         {
         CLUREF T_2_1;
         CLUREF T_2_2;
-        T_2_1.num = low.num + 1;
-         if ((T_2_1.num > 0 && low.num < 0 && 1 < 0) || 
-             (T_2_1.num < 0 && low.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(low.num, 1, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;}
         T_2_2.num = (T_2_1.num == high.num)? true : false;
@@ -914,22 +900,18 @@ CLUREF name;
     CLUREF T_1_3;
     CLUREF T_1_4;
         T_1_1.num = tbl.array->ext_high;
-        T_1_2.num = T_1_1.num - 1;
-         if ((T_1_2.num >= 0 && T_1_1.num < 0 && (-1) < 0) || 
-             (T_1_2.num <= 0 && T_1_1.num > 0 && (-1) > 0)) {
+        if (__builtin_sub_overflow(T_1_1.num, 1, &T_1_2.num)) {
             err = ERR_overflow;
             goto ex_0;}
         T_1_4.num = T_1_2.num;
-        for (T_1_3.num = index.num; T_1_3.num <= T_1_4.num; T_1_3.num++) {
+        for (T_1_3.num = index.num; T_1_3.num <= T_1_4.num; (T_1_3.num == T_1_4.num) ? (T_1_3.num = 1, T_1_4.num = 0) : T_1_3.num++) {
             i.num = T_1_3.num;
 
   LINE(128);
             {
             CLUREF T_2_1;
             CLUREF T_2_2;
-            T_2_1.num = i.num + 1;
-             if ((T_2_1.num > 0 && i.num < 0 && 1 < 0) || 
-                 (T_2_1.num < 0 && i.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(i.num, 1, &T_2_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;}
             if (T_2_1.num < tbl.array->ext_low || T_2_1.num > tbl.array->ext_high ) {

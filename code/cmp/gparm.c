@@ -1691,9 +1691,7 @@ CLUREF *ret_1;
   LINE(265);
                     {
                     CLUREF T_3_1;
-                    T_3_1.num = ans.num + 1;
-                     if ((T_3_1.num > 0 && ans.num < 0 && 1 < 0) || 
-                         (T_3_1.num < 0 && ans.num > 0 && 1 > 0)) {
+                    if (__builtin_add_overflow(ans.num, 1, &T_3_1.num)) {
                         err = ERR_overflow;
                         goto ex_0;}
                     ans.num = T_3_1.num;
@@ -3355,9 +3353,7 @@ CLUREF each_pb;
   LINE(507);
                         {
                         CLUREF T_4_1;
-                        T_4_1.num = index.num + 1;
-                         if ((T_4_1.num > 0 && index.num < 0 && 1 < 0) || 
-                             (T_4_1.num < 0 && index.num > 0 && 1 > 0)) {
+                        if (__builtin_add_overflow(index.num, 1, &T_4_1.num)) {
                             err = ERR_overflow;
                             goto ex_0;}
                         index.num = T_4_1.num;
@@ -3557,7 +3553,7 @@ CLUREF each_pb;
                 CLUREF T_3_1;
                 CLUREF T_3_2;
                     T_3_2.num = pcount.num;
-                    for (T_3_1.num = 1; T_3_1.num <= T_3_2.num; T_3_1.num++) {
+                    for (T_3_1.num = 1; T_3_1.num <= T_3_2.num; (T_3_1.num == T_3_2.num) ? (T_3_1.num = 1, T_3_2.num = 0) : T_3_1.num++) {
                         index2.num = T_3_1.num;
 
   LINE(540);
@@ -4616,9 +4612,7 @@ CLUREF each_pb;
   LINE(701);
                         {
                         CLUREF T_4_1;
-                        T_4_1.num = index.num + 1;
-                         if ((T_4_1.num > 0 && index.num < 0 && 1 < 0) || 
-                             (T_4_1.num < 0 && index.num > 0 && 1 > 0)) {
+                        if (__builtin_add_overflow(index.num, 1, &T_4_1.num)) {
                             err = ERR_overflow;
                             goto ex_0;}
                         index.num = T_4_1.num;
@@ -6492,7 +6486,7 @@ CLUREF each_pb;
                     CLUREF T_4_1;
                     CLUREF T_4_2;
                         T_4_2.num = parm_count.num;
-                        for (T_4_1.num = 1; T_4_1.num <= T_4_2.num; T_4_1.num++) {
+                        for (T_4_1.num = 1; T_4_1.num <= T_4_2.num; (T_4_1.num == T_4_2.num) ? (T_4_1.num = 1, T_4_2.num = 0) : T_4_1.num++) {
                             index2.num = T_4_1.num;
 
   LINE(1003);
@@ -9353,9 +9347,7 @@ CLUREF e;
   LINE(1499);
             {
             CLUREF T_2_1;
-            T_2_1.num = rl_count.num + 1;
-             if ((T_2_1.num > 0 && rl_count.num < 0 && 1 < 0) || 
-                 (T_2_1.num < 0 && rl_count.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(rl_count.num, 1, &T_2_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;}
             rl_count.num = T_2_1.num;

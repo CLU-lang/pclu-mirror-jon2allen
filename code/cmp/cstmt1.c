@@ -1020,9 +1020,7 @@ CLUREF *ret_1;
   LINE(137);
                     {
                     CLUREF T_3_1;
-                    T_3_1.num = j.num + 1;
-                     if ((T_3_1.num > 0 && j.num < 0 && 1 < 0) || 
-                         (T_3_1.num < 0 && j.num > 0 && 1 > 0)) {
+                    if (__builtin_add_overflow(j.num, 1, &T_3_1.num)) {
                         err = ERR_overflow;
                         goto ex_0;}
                     j.num = T_3_1.num;

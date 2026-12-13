@@ -918,9 +918,7 @@ CLUREF ex;
                 CLUREF T_3_3;
                 err = stringOPsize(nm, &T_3_1);
                 if (err != ERR_ok) goto ex_0;
-                T_3_2.num = T_3_1.num - 1;
-                 if ((T_3_2.num >= 0 && T_3_1.num < 0 && (-1) < 0) || 
-                     (T_3_2.num <= 0 && T_3_1.num > 0 && (-1) > 0)) {
+                if (__builtin_sub_overflow(T_3_1.num, 1, &T_3_2.num)) {
                     err = ERR_overflow;
                     goto ex_0;}
                 err = stringOPsubstr(nm, CLU_2, T_3_2, &T_3_3);
@@ -1938,9 +1936,7 @@ CLUREF *ret_1;
   LINE(273);
                                         {
                                         CLUREF T_6_1;
-                                        T_6_1.num = dupe_count.num + 1;
-                                         if ((T_6_1.num > 0 && dupe_count.num < 0 && 1 < 0) || 
-                                             (T_6_1.num < 0 && dupe_count.num > 0 && 1 > 0)) {
+                                        if (__builtin_add_overflow(dupe_count.num, 1, &T_6_1.num)) {
                                             err = ERR_overflow;
                                             goto ex_0;}
                                         dupe_count.num = T_6_1.num;
@@ -2232,9 +2228,7 @@ CLUREF *ret_1;
   LINE(319);
     {
     CLUREF T_1_1;
-    T_1_1.num = fidOPcur_fid.num + 1;
-     if ((T_1_1.num > 0 && fidOPcur_fid.num < 0 && 1 < 0) || 
-         (T_1_1.num < 0 && fidOPcur_fid.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(fidOPcur_fid.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;}
     fidOPcur_fid.num = T_1_1.num;
@@ -2398,9 +2392,7 @@ errcode exOPenter()
   LINE(345);
     {
     CLUREF T_1_1;
-    T_1_1.num = exOPnext.num + 1;
-     if ((T_1_1.num > 0 && exOPnext.num < 0 && 1 < 0) || 
-         (T_1_1.num < 0 && exOPnext.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(exOPnext.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;}
     exOPnext.num = T_1_1.num;
@@ -2684,9 +2676,7 @@ errcode tvOPenter()
   LINE(384);
     {
     CLUREF T_1_1;
-    T_1_1.num = tvOPenviron.num + 1;
-     if ((T_1_1.num > 0 && tvOPenviron.num < 0 && 1 < 0) || 
-         (T_1_1.num < 0 && tvOPenviron.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(tvOPenviron.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;}
     tvOPenviron.num = T_1_1.num;
@@ -2852,9 +2842,7 @@ CLUREF t;
   LINE(413);
     {
     CLUREF T_1_1;
-    T_1_1.num = tvOPdcounter.num + 1;
-     if ((T_1_1.num > 0 && tvOPdcounter.num < 0 && 1 < 0) || 
-         (T_1_1.num < 0 && tvOPdcounter.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(tvOPdcounter.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;}
     tvOPdcounter.num = T_1_1.num;
@@ -2931,9 +2919,7 @@ CLUREF e;
   LINE(427);
     {
     CLUREF T_1_1;
-    T_1_1.num = tvOPdcounter.num + 1;
-     if ((T_1_1.num > 0 && tvOPdcounter.num < 0 && 1 < 0) || 
-         (T_1_1.num < 0 && tvOPdcounter.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(tvOPdcounter.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;}
     tvOPdcounter.num = T_1_1.num;
@@ -2997,9 +2983,7 @@ CLUREF *ret_1;
   LINE(437);
     {
     CLUREF T_1_1;
-    T_1_1.num = tvOPicounter.num + 1;
-     if ((T_1_1.num > 0 && tvOPicounter.num < 0 && 1 < 0) || 
-         (T_1_1.num < 0 && tvOPicounter.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(tvOPicounter.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;}
     tvOPicounter.num = T_1_1.num;
