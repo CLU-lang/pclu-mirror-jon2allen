@@ -31,7 +31,7 @@ done
 xflags="-Wl,--allow-multiple-definition"
 if [ "`uname -s`" = Darwin ]; then xflags=; fi
 if [ -n "$verbose" ]; then
-    echo gcc  -fcommon $syms -o $output $files -L$CLUHOME/code $lflag -lm  -lgc -lpthread $xflags
+    echo gcc  -fwrapv -fcommon $syms -o $output $files -L$CLUHOME/code $lflag -lm  -lgc -lpthread $xflags
 fi
-gcc  -fcommon $syms -o $output $files -L$CLUHOME/code $lflag -lm -lgc -lpthread $xflags
+gcc  -fwrapv -fcommon $syms -o $output $files -L$CLUHOME/code $lflag -lm -lgc -lpthread $xflags
 

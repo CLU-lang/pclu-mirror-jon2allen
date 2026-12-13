@@ -6,7 +6,7 @@ CLU     = ../exe/pclu
 LIBS    = ~CLU/lib/lowlev ~CLU/lib/useful ~CLU/lib/misc
 PJCL    = ~CLU/cmpclu/pjcl
 
-CFLAGS  = -Wno-error=int-conversion -Wno-int-conversion -Wno-incompatible-pointer-types -Wno-implicit-function-declaration   -std=gnu89 -fcommon  -I${CLUHOME}/code/include -w -O
+CFLAGS  = -Wno-error=int-conversion -Wno-int-conversion -Wno-incompatible-pointer-types -Wno-implicit-function-declaration   -std=gnu89 -fwrapv -fcommon  -I${CLUHOME}/code/include -w -O
 L1FLAGS =   -L$(CLUHOME)/code -O
 L2FLAGS = -lpclu -lgc -lc -lm
 

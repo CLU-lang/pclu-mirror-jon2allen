@@ -5,15 +5,15 @@
 # Options for compiling the driver
 
 CC     = gcc 
-CFLAGS = -Wno-error=int-conversion -Wno-int-conversion -Wno-incompatible-pointer-types -Wno-implicit-function-declaration   -std=gnu89 -fcommon  -g
+CFLAGS = -Wno-error=int-conversion -Wno-int-conversion -Wno-incompatible-pointer-types -Wno-implicit-function-declaration   -std=gnu89 -fwrapv -fcommon  -g
 
 # Options to compile into the driver
 
 PCLU_CLUHOME         = $(CLUHOME)
 PCLU_CC              = $(CC)
-PCLU_CFLAGS          =  -fcommon -w
-PCLU_CFLAGS_DEBUG    =  -fcommon -w
-PCLU_CFLAGS_OPTIMIZE =  -fcommon -w -O2
+PCLU_CFLAGS          =  -fwrapv -fcommon -w
+PCLU_CFLAGS_DEBUG    =  -fwrapv -fcommon -w
+PCLU_CFLAGS_OPTIMIZE =  -fwrapv -fcommon -w -O2
 
 # Pass options for compiling driver.o
 

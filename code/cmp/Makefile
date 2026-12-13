@@ -16,7 +16,7 @@ endif
 
 FLUFF = *~ *.old *.bak .*~ .*.old .*.bak
 
-CFLAGS = -Wno-error=int-conversion -Wno-int-conversion -Wno-incompatible-pointer-types -Wno-implicit-function-declaration   -std=gnu89 -fcommon  -c -O -w -I../include
+CFLAGS = -Wno-error=int-conversion -Wno-int-conversion -Wno-incompatible-pointer-types -Wno-implicit-function-declaration   -std=gnu89 -fwrapv -fcommon  -c -O -w -I../include
 #CFLAGS = -c -g -I../include 
 LFLAGS =   -L${CLUHOME}/code -lpclu_opt -lgc -lm -lc -lpthread -g $(LDXTRA)
 

@@ -84,7 +84,7 @@ gc: checkplatform
 	echo Installing and testing the garbage collector
 	cd code/gc; \
 	if [ ! -f config.status ]; then \
-		./configure --enable-static --disable-shared --disable-parallel-mark CFLAGS="-fcommon -w"; \
+		./configure --enable-static --disable-shared --disable-parallel-mark CFLAGS="-fwrapv -fcommon -w"; \
 	fi && $(MAKE) && $(MAKE) gctest && ./gctest
 	./switch_gc.sh `basename \`readlink code/gc\` | sed s/^gc-//`
 
