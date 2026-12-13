@@ -105,6 +105,12 @@ bool adjust;
 long temp;
 
 	if (den.num == 0) signal(ERR_zero_divide);
+	/* leastint / -1 is the only quotient outside the range; C traps on it */
+	if (den.num == -1) {
+		if (num.num == intOPleastint) signal(ERR_overflow);
+		ans->num = -num.num;
+		signal(ERR_ok);
+		}
 
 	if (num.num < 0) {adjust = true;}
 	else adjust = false;
@@ -157,23 +163,18 @@ CLUREF base;
 CLUREF *ans;
 {
 long temp;
-bool flip;
 
 	if (base.num == 0) signal(ERR_zero_divide);
-	errno = 0;
-
-	if ( i.num < 0 ) { i.num = -i.num; flip = true; }
-	else { flip = false; }
-
-	if ( base.num < 0 ) { base.num = -base.num;}
-
-	temp = i.num % base.num;
-	if (errno == 0) {
-		if (flip && temp != 0) temp = base.num - temp;
-		ans->num = temp; 
-		signal(ERR_ok);
+	/* x mod 1 = x mod -1 = 0; C traps on leastint % -1 */
+	if (base.num == 1 || base.num == -1) {ans->num = 0; signal(ERR_ok);}
+	temp = i.num % base.num;	/* sign of i, |temp| < |base| */
+	if (temp < 0) {
+		/* add |base| without negating base, which overflows for leastint */
+		if (base.num > 0) temp += base.num;
+		else temp -= base.num;
 		}
-	signal(ERR_overflow);
+	ans->num = temp;
+	signal(ERR_ok);
 }
 
 errcode intOPabs(i, ans)
