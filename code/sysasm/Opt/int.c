@@ -433,33 +433,19 @@ errcode *iecode;
 errcode err;
 CLUREF iv_1;
 
-/*
-struct {
- char **user_locals;
- errcode (*proc)();
- errcode err;
- errcode ecode2;
- CLUREF from;
- CLUREF to;
-	} locals;
-
-   locals.from = from;
-   locals.to = to;
-   locals.user_locals = user_locals;
-   locals.proc = proc;
-*/
-
    if (from.num > to.num && by.num > 0) signal(ERR_ok);
    if (from.num < to.num && by.num < 0) signal(ERR_ok);
    iv_1 = from;
    while (true) {
 	err = (*proc)(iv_1, user_locals, iecode);
 	if (err == ERR_ok) {
-		iv_1.num += by.num;
-		if (by.num >= 0 && iv_1.num <= to.num) continue;
-		if (by.num >= 0 && iv_1.num > to.num) signal(ERR_ok);
+		/* by = 0: yield from forever */
+		if (by.num == 0) continue;
+		/* a next value outside the int range lies beyond to */
+		if (__builtin_add_overflow(iv_1.num, by.num, &iv_1.num)) signal(ERR_ok);
+		if (by.num > 0 && iv_1.num <= to.num) continue;
 		if (by.num < 0 && iv_1.num >= to.num) continue;
-		if (by.num < 0 && iv_1.num < to.num) signal(ERR_ok);
+		signal(ERR_ok);
 		}
 	if (err == ERR_iterbodyreturn) signal(err);
 	/* 9/9/93 dwc: just propagate break, do not convert to ok */
@@ -487,9 +473,10 @@ CLUREF iv_1;
    while (true) {
 	err = iterbod(iv_1, locals, ecode2);
 	if (err == ERR_ok) {
+		/* stop before incrementing past to, which may be the largest int */
+		if (iv_1.num == to.num) signal(ERR_ok);
 		iv_1.num += 1;
-		if (iv_1.num <= to.num) continue;
-		if (iv_1.num > to.num) signal(ERR_ok);
+		continue;
 		}
 	if (err == ERR_iterbodyreturn) signal(err);
 	/* 9/9/93 dwc: just propagate break, do not convert to ok */
