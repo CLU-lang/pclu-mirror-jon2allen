@@ -61,6 +61,8 @@ extern void expand_hp();
 extern struct obj * gc_malloc();
 #endif
 extern void gc_init();
+extern void GC_set_warn_proc();
+extern void GC_ignore_warn_proc();
 extern char *clu_errlist[];
 extern char *clu_uerrlist[];
 /* Replacement for clu_alloc previously patched into Boehm GC */
@@ -201,6 +203,9 @@ struct timezone tz;
 /* garbage collector initialization (boehm variant) */
 
 	gc_init();	/* includes expand_hp of 16 hblks => 64Kbytes */
+	/* The collector's warnings (e.g. about large blocks) depend on timing
+	   and memory, and are not output of the program. */
+	GC_set_warn_proc(GC_ignore_warn_proc);
 	expand_hp(112); /* expands up to 0.5 Megabytes */
 
 /*
