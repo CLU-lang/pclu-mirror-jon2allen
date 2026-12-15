@@ -8989,7 +8989,23 @@ CLUREF *ret_1;
 /**** END PROCEDURE s_typespec ****/
 
 
-CLUREF STR_TIME_040to_040fix_040ANYS;
+extern errcode s_owns_prefix_type();
+extern errcode exprOPcreate();
+extern errcode oneofOPmake_13();
+extern errcode idnOPcreate();
+extern errcode oneofOPmake_9();
+extern errcode g_name_typespec();
+extern errcode g_expr_arg();
+extern errcode g_c_assn();
+CLUREF STR_T_137any;
+CLUREF STR_CLUREF_040T_137any_073;
+CLUREF STR__137ops_055_076type_137owns_073;
+CLUREF STR_generic_137CLU_137proc_056op_137owns_040_075_040_050OWNPTR_051;
+CLUREF STR__137ops_055_076op_137owns_073;
+CLUREF STR_generic_137CLU_137proc_056proc_040_075_040_137anyize_073;
+CLUREF STR_CUR_137PROC_137VAR_056proc_040_075_040_046generic_137CLU_137proc_073;
+CLUREF STR__040_075_040generic_137CLU_137proc_056proc_050;
+CLUREF STR__054_040_046;
 static int g_anys_own_init = 0;
 
 /**** BEGIN PROCEDURE g_anys ****/
@@ -9000,31 +9016,217 @@ CLUREF anys;
     {
     errcode err;
     errcode ecode2;
+    CLUREF d;
+    CLUREF pref;
+    CLUREF res;
+    CLUREF i;
         if (g_anys_own_init == 0) {
-        stringOPcons("TIME to fix ANYS", CLU_1, CLU_16, &STR_TIME_040to_040fix_040ANYS);
+        stringOPcons("T_any", CLU_1, CLU_5, &STR_T_137any);
+        stringOPcons("{", CLU_1, CLU_1, &STR__173);
+        stringOPcons("CLUREF T_any;", CLU_1, CLU_13, &STR_CLUREF_040T_137any_073);
+        stringOPcons("generic_CLU_proc.type_owns = (OWNPTR)", CLU_1, CLU_37, &STR_generic_137CLU_137proc_056type_137owns_040_075_040_050OWNPTR_051);
+        stringOPcons("_ops->type_owns;", CLU_1, CLU_16, &STR__137ops_055_076type_137owns_073);
+        stringOPcons("generic_CLU_proc.op_owns = (OWNPTR)", CLU_1, CLU_35, &STR_generic_137CLU_137proc_056op_137owns_040_075_040_050OWNPTR_051);
+        stringOPcons("_ops->op_owns;", CLU_1, CLU_14, &STR__137ops_055_076op_137owns_073);
+        stringOPcons("generic_CLU_proc.proc = _anyize;", CLU_1, CLU_32, &STR_generic_137CLU_137proc_056proc_040_075_040_137anyize_073);
+        stringOPcons("CUR_PROC_VAR.proc = &generic_CLU_proc;", CLU_1, CLU_38, &STR_CUR_137PROC_137VAR_056proc_040_075_040_046generic_137CLU_137proc_073);
+        stringOPcons(" = generic_CLU_proc.proc(", CLU_1, CLU_25, &STR__040_075_040generic_137CLU_137proc_056proc_050);
+        stringOPcons(", &", CLU_1, CLU_3, &STR__054_040_046);
+        stringOPcons(");", CLU_1, CLU_2, &STR__051_073);
+        stringOPcons("}", CLU_1, CLU_1, &STR__175);
         g_anys_own_init = 1;
     }
     enter_proc(1305);
 
-  LINE(1307);
+  LINE(1312);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
     CLUREF T_1_3;
-    T_1_1.num = anys.vec->size;
-    T_1_2.num = (T_1_1.num == 0)? true : false;
-    T_1_3.num = T_1_2.num ^ 1;
-    if (T_1_3.num == true) {
+        T_1_2.num = anys.vec->size; 
+        T_1_3 = anys;
+        for (T_1_1.num = 1; T_1_1.num <= T_1_2.num; T_1_1.num++) {
+            d.num = T_1_3.vec->data[T_1_1.num - 1];
 
-  LINE(1308);
-        {
-        CLUREF T_2_1;
-        T_2_1.num = 308;
-        err = compiler_logit(T_2_1, STR_TIME_040to_040fix_040ANYS);
-        if (err != ERR_ok) goto ex_0;
+  LINE(1313);
+            {
+                {CLUREF T_2_1;
+                CLUREF T_2_2;
+                T_2_1.num = d.vec->data[1];
+                err = s_owns_prefix_type(T_2_1, &T_2_2);
+                if (err != ERR_ok) goto ex_0;
+                pref.num = T_2_2.num;
+                }
+                }
+
+  LINE(1314);
+            {
+                {CLUREF T_2_1;
+                CLUREF T_2_2;
+                CLUREF T_2_3;
+                CLUREF T_2_4;
+                CLUREF T_2_5;
+                CLUREF T_2_6;
+                T_2_1.num = d.vec->data[1];
+                CellAlloc(9, T_2_1.num, T_2_2);
+                err = idnOPcreate(STR_T_137any, T_2_2, &T_2_3);
+                if (err != ERR_ok) goto ex_0;
+                CellAlloc(13, T_2_3.num, T_2_4);
+                T_2_5.num = d.vec->data[1];
+                err = exprOPcreate(T_2_4, T_2_5, &T_2_6);
+                if (err != ERR_ok) goto ex_0;
+                res.num = T_2_6.num;
+                }
+                }
+
+  LINE(1317);
+            {
+            CLUREF T_2_1;
+            CLUREF T_2_2;
+            CLUREF T_2_3;
+            CLUREF T_2_4;
+                T_2_1.num = d.vec->data[0];
+                T_2_3.num = T_2_1.vec->size; 
+                T_2_4 = T_2_1;
+                for (T_2_2.num = 1; T_2_2.num <= T_2_3.num; T_2_2.num++) {
+                    i.num = T_2_4.vec->data[T_2_2.num - 1];
+
+  LINE(1318);
+                    {
+                    err = g_envOPputl(e, STR__173);
+                    if (err != ERR_ok) goto ex_0;
+                    }
+
+  LINE(1319);
+                    {
+                    err = g_envOPputl(e, STR_CLUREF_040T_137any_073);
+                    if (err != ERR_ok) goto ex_0;
+                    }
+
+  LINE(1320);
+                    {
+                    err = g_envOPputs(e, STR_generic_137CLU_137proc_056type_137owns_040_075_040_050OWNPTR_051);
+                    if (err != ERR_ok) goto ex_0;
+                    }
+
+  LINE(1321);
+                    {
+                    err = g_envOPputs(e, pref);
+                    if (err != ERR_ok) goto ex_0;
+                    }
+
+  LINE(1322);
+                    {
+                    CLUREF T_3_1;
+                    T_3_1.num = d.vec->data[1];
+                    err = g_name_typespec(e, T_3_1);
+                    if (err != ERR_ok) goto ex_0;
+                    }
+
+  LINE(1323);
+                    {
+                    err = g_envOPputl(e, STR__137ops_055_076type_137owns_073);
+                    if (err != ERR_ok) goto ex_0;
+                    }
+
+  LINE(1324);
+                    {
+                    err = g_envOPputs(e, STR_generic_137CLU_137proc_056op_137owns_040_075_040_050OWNPTR_051);
+                    if (err != ERR_ok) goto ex_0;
+                    }
+
+  LINE(1325);
+                    {
+                    err = g_envOPputs(e, pref);
+                    if (err != ERR_ok) goto ex_0;
+                    }
+
+  LINE(1326);
+                    {
+                    CLUREF T_3_1;
+                    T_3_1.num = d.vec->data[1];
+                    err = g_name_typespec(e, T_3_1);
+                    if (err != ERR_ok) goto ex_0;
+                    }
+
+  LINE(1327);
+                    {
+                    err = g_envOPputl(e, STR__137ops_055_076op_137owns_073);
+                    if (err != ERR_ok) goto ex_0;
+                    }
+
+  LINE(1328);
+                    {
+                    err = g_envOPputl(e, STR_generic_137CLU_137proc_056proc_040_075_040_137anyize_073);
+                    if (err != ERR_ok) goto ex_0;
+                    }
+
+  LINE(1329);
+                    {
+                    err = g_envOPputl(e, STR_CUR_137PROC_137VAR_056proc_040_075_040_046generic_137CLU_137proc_073);
+                    if (err != ERR_ok) goto ex_0;
+                    }
+
+  LINE(1330);
+                    {
+                    err = g_err(e);
+                    if (err != ERR_ok) goto ex_0;
+                    }
+
+  LINE(1331);
+                    {
+                    err = g_envOPputs(e, STR__040_075_040generic_137CLU_137proc_056proc_050);
+                    if (err != ERR_ok) goto ex_0;
+                    }
+
+  LINE(1332);
+                    {
+                    CLUREF T_3_1;
+                    CLUREF T_3_2;
+                    CLUREF T_3_3;
+                    CellAlloc(13, i.num, T_3_1);
+                    T_3_2.num = d.vec->data[1];
+                    err = exprOPcreate(T_3_1, T_3_2, &T_3_3);
+                    if (err != ERR_ok) goto ex_0;
+                    err = g_expr_arg(e, T_3_3);
+                    if (err != ERR_ok) goto ex_0;
+                    }
+
+  LINE(1333);
+                    {
+                    err = g_envOPputs(e, STR__054_040_046);
+                    if (err != ERR_ok) goto ex_0;
+                    }
+
+  LINE(1334);
+                    {
+                    err = g_expr_arg(e, res);
+                    if (err != ERR_ok) goto ex_0;
+                    }
+
+  LINE(1335);
+                    {
+                    err = g_envOPputl(e, STR__051_073);
+                    if (err != ERR_ok) goto ex_0;
+                    }
+
+  LINE(1336);
+                    {
+                    err = g_c_assn(e, i, res);
+                    if (err != ERR_ok) goto ex_0;
+                    }
+
+  LINE(1337);
+                    {
+                    err = g_envOPputl(e, STR__175);
+                    if (err != ERR_ok) goto ex_0;
+                    }
+                }
+            }
+            end_inline_for_2:;
         }
-        }
-        }/* end if */
+    }
+    end_inline_for_1:;
     goto end_0;
     ex_0:
         {
