@@ -8483,7 +8483,7 @@ CLUREF *ret_1;
 /**** END PROCEDURE g_ops_index ****/
 
 
-extern errcode s_owns_prefix_expr();
+extern errcode s_owns_prefix_type();
 CLUREF STR_generic_137CLU_137proc_056type_137owns_040_075_040_050OWNPTR_051;
 CLUREF STR__137ops_055_076type_137owns_073;
 CLUREF STR_generic_137CLU_137proc_056op_137owns_040_075_040_050OWNPTR_051;
@@ -8548,9 +8548,12 @@ CLUREF *ret_1;
   LINE(1308);
     {
         {CLUREF T_1_1;
-        err = s_owns_prefix_expr(exp, &T_1_1);
+        CLUREF T_1_2;
+        err = exprOPget_typespec(exp, &T_1_1);
         if (err != ERR_ok) goto ex_0;
-        pref.num = T_1_1.num;
+        err = s_owns_prefix_type(T_1_1, &T_1_2);
+        if (err != ERR_ok) goto ex_0;
+        pref.num = T_1_2.num;
         }
         }
 
@@ -10316,6 +10319,7 @@ CLUREF ct;
 
 
 extern errcode intOPgt();
+extern errcode s_owns_prefix_expr();
 CLUREF STR__137ops_040;
 static int g_apply3_own_init = 0;
 
@@ -10892,7 +10896,6 @@ CLUREF cop;
 /**** END PROCEDURE g_clusterop3 ****/
 
 
-extern errcode s_owns_prefix_type();
 CLUREF STR__137anyize;
 CLUREF STR_force_072_040look_040out_040below;
 CLUREF STR_force_072_040wrong_137tag;

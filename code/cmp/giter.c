@@ -34,6 +34,7 @@ extern errcode ibOPgen_locals();
 extern errcode g_envOPindent();
 extern errcode g_idn();
 extern errcode sequenceOPfetch();
+extern errcode g_anys();
 extern errcode stmtOPget_line();
 extern errcode recordOPget_2();
 extern errcode g_stmt();
@@ -972,6 +973,14 @@ CLUREF index;
 
   LINE(147);
     {
+    CLUREF T_1_1;
+    T_1_1.num = f.vec->data[0];
+    err = g_anys(e, T_1_1);
+    if (err != ERR_ok) goto ex_0;
+    }
+
+  LINE(148);
+    {
     CLUREF T_2_1;
     CLUREF T_2_2;
     CLUREF T_2_3;
@@ -1000,7 +1009,7 @@ CLUREF index;
         ex_1:
             if ((err == ERR_bounds)) {
 
-  LINE(149);
+  LINE(150);
                 {
                 err = g_envOPputl(e, STR_enter_137iter_137body_137proc_050_0551_051_073);
                 if (err != ERR_ok) goto ex_0;
@@ -1011,7 +1020,7 @@ CLUREF index;
             }
         end_1:;
 
-  LINE(151);
+  LINE(152);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -1025,7 +1034,7 @@ CLUREF index;
         for (T_1_3.num = 1; T_1_3.num <= T_1_4.num; T_1_3.num++) {
             s.num = T_1_5.vec->data[T_1_3.num - 1];
 
-  LINE(152);
+  LINE(153);
             {
             err = g_stmt(e, s);
             if (err != ERR_ok) goto ex_0;
@@ -1034,13 +1043,13 @@ CLUREF index;
     }
     end_inline_for_7:;
 
-  LINE(156);
+  LINE(157);
     {
     err = g_envOPputl(e, STR__173signal_050ERR_137ok_051_073_175);
     if (err != ERR_ok) goto ex_0;
     }
 
-  LINE(159);
+  LINE(160);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -1052,62 +1061,62 @@ CLUREF index;
     if (err != ERR_ok) goto ex_0;
     }
 
-  LINE(160);
-    {
-    err = g_envOPindent(e);
-    if (err != ERR_ok) goto ex_0;
-    }
-
   LINE(161);
     {
-    err = g_envOPputl(e, STR__173);
+    err = g_envOPindent(e);
     if (err != ERR_ok) goto ex_0;
     }
 
   LINE(162);
     {
-    err = g_envOPindent(e);
+    err = g_envOPputl(e, STR__173);
     if (err != ERR_ok) goto ex_0;
     }
 
   LINE(163);
     {
-    err = g_envOPputs(e, STR__052iecode_040_075_040);
+    err = g_envOPindent(e);
     if (err != ERR_ok) goto ex_0;
     }
 
   LINE(164);
     {
-    err = g_err(e);
+    err = g_envOPputs(e, STR__052iecode_040_075_040);
     if (err != ERR_ok) goto ex_0;
     }
 
   LINE(165);
     {
-    err = g_envOPputl(e, STR__073);
+    err = g_err(e);
     if (err != ERR_ok) goto ex_0;
     }
 
   LINE(166);
+    {
+    err = g_envOPputl(e, STR__073);
+    if (err != ERR_ok) goto ex_0;
+    }
+
+  LINE(167);
     {
     CLUREF T_1_1;
     err = current_applyOPis_iter(&T_1_1);
     if (err != ERR_ok) goto ex_0;
     if (T_1_1.num == true) {
 
-  LINE(168);
+  LINE(169);
         {
         err = g_locals(e);
         if (err != ERR_ok) goto ex_0;
         }
 
-  LINE(169);
+  LINE(170);
         {
         err = g_envOPputl(e, STR_body_137ctrl_137req_040_075_040true_073);
         if (err != ERR_ok) goto ex_0;
         }
 
-  LINE(170);
+  LINE(171);
         {
         err = g_envOPputs(e, STR__173signal_050ERR_137iteriterbodyexit_051_073_175);
         if (err != ERR_ok) goto ex_0;
@@ -1115,18 +1124,12 @@ CLUREF index;
         }
     else {
 
-  LINE(172);
+  LINE(173);
         {
         err = g_envOPputs(e, STR__173signal_050ERR_137iterbodyexit_051_073_175);
         if (err != ERR_ok) goto ex_0;
         }
         }}/* end if */
-
-  LINE(174);
-    {
-    err = g_envOPoutdent(e);
-    if (err != ERR_ok) goto ex_0;
-    }
 
   LINE(175);
     {
@@ -1136,17 +1139,23 @@ CLUREF index;
 
   LINE(176);
     {
-    err = g_envOPputl(e, STR__175);
+    err = g_envOPoutdent(e);
     if (err != ERR_ok) goto ex_0;
     }
 
   LINE(177);
     {
-    err = g_envOPnewline(e);
+    err = g_envOPputl(e, STR__175);
     if (err != ERR_ok) goto ex_0;
     }
 
   LINE(178);
+    {
+    err = g_envOPnewline(e);
+    if (err != ERR_ok) goto ex_0;
+    }
+
+  LINE(179);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -1158,19 +1167,19 @@ CLUREF index;
     if (err != ERR_ok) goto ex_0;
     }
 
-  LINE(179);
+  LINE(180);
     {
     err = g_envOPensure_newline(e);
     if (err != ERR_ok) goto ex_0;
     }
 
-  LINE(182);
+  LINE(183);
     {
     err = g_envOPputs(e, STR__175);
     if (err != ERR_ok) goto ex_0;
     }
 
-  LINE(183);
+  LINE(184);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -1182,13 +1191,13 @@ CLUREF index;
     if (err != ERR_ok) goto ex_0;
     }
 
-  LINE(184);
+  LINE(185);
     {
     err = g_envOPoutdent(e);
     if (err != ERR_ok) goto ex_0;
     }
 
-  LINE(185);
+  LINE(186);
     {
     err = loop_contextOPleave();
     if (err != ERR_ok) goto ex_0;
@@ -1231,9 +1240,9 @@ CLUREF e;
             }
         ibOPgen_locals_own_init = 1;
     }
-    enter_proc(190);
+    enter_proc(191);
 
-  LINE(192);
+  LINE(193);
     {
         {CLUREF T_1_1;
         err = current_applyOPis_iter(&T_1_1);
@@ -1242,7 +1251,7 @@ CLUREF e;
         }
         }
 
-  LINE(194);
+  LINE(195);
     {
         {CLUREF T_1_1;
         err = current_localsOPget(&T_1_1);
@@ -1251,7 +1260,7 @@ CLUREF e;
         }
         }
 
-  LINE(195);
+  LINE(196);
     {
         {CLUREF T_1_1;
         CLUREF T_1_2;
@@ -1262,7 +1271,7 @@ CLUREF e;
         }
         }
 
-  LINE(196);
+  LINE(197);
     {
         {CLUREF T_1_1;
         err = current_applyOPget(&T_1_1);
@@ -1271,7 +1280,7 @@ CLUREF e;
         }
         }
 
-  LINE(197);
+  LINE(198);
     {
         {CLUREF T_1_1;
         err = parmOPget_base(&T_1_1);
@@ -1280,32 +1289,32 @@ CLUREF e;
         }
         }
 
-  LINE(199);
+  LINE(200);
     {
     err = g_envOPnewline(e);
     if (err != ERR_ok) goto ex_0;
     }
 
-  LINE(203);
+  LINE(204);
     {
     err = g_envOPputl(e, STR_struct_040_173);
     if (err != ERR_ok) goto ex_0;
     }
 
-  LINE(204);
+  LINE(205);
     {
     CLUREF T_1_1;
     err = dbg_infoOPactive(&T_1_1);
     if (err != ERR_ok) goto ex_0;
     if (T_1_1.num == true) {
 
-  LINE(205);
+  LINE(206);
         {
         err = g_envOPputl(e, STR__040_040_040_040struct_040dbg_137info_040_052DBG_137INFO_073);
         if (err != ERR_ok) goto ex_0;
         }
 
-  LINE(206);
+  LINE(207);
         {
         err = g_envOPputl(e, STR__040_040_040_040int_040DBG_137LINE_073);
         if (err != ERR_ok) goto ex_0;
@@ -1313,17 +1322,17 @@ CLUREF e;
         }
         }/* end if */
 
-  LINE(208);
+  LINE(209);
     {
     if (iterp.num == true) {
 
-  LINE(209);
+  LINE(210);
         {
         err = g_envOPputl(e, STR__040_040_040_040char_040_052_052user_137locals_073);
         if (err != ERR_ok) goto ex_0;
         }
 
-  LINE(210);
+  LINE(211);
         {
         err = g_envOPputl(e, STR__040_040_040_040errcode_040_050_052proc_051_050_051_073);
         if (err != ERR_ok) goto ex_0;
@@ -1331,19 +1340,19 @@ CLUREF e;
         }
         }/* end if */
 
-  LINE(212);
+  LINE(213);
     {
     err = g_envOPputl(e, STR__040_040_040_040errcode_040err_073);
     if (err != ERR_ok) goto ex_0;
     }
 
-  LINE(213);
+  LINE(214);
     {
     err = g_envOPputl(e, STR__040_040_040_040errcode_040ecode2_073);
     if (err != ERR_ok) goto ex_0;
     }
 
-  LINE(214);
+  LINE(215);
     {
     if (iterp.num == true) {
         {
@@ -1353,7 +1362,7 @@ CLUREF e;
         }
         }/* end if */
 
-  LINE(216);
+  LINE(217);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -1368,7 +1377,7 @@ CLUREF e;
     }
     if (T_1_1.num == true) {
 
-  LINE(217);
+  LINE(218);
         {
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -1382,14 +1391,14 @@ CLUREF e;
         }
         }/* end if */
 
-  LINE(219);
+  LINE(220);
     {
     CLUREF T_1_1;
     err = current_applyOPparmd(&T_1_1);
     if (err != ERR_ok) goto ex_0;
     if (T_1_1.num == true) {
 
-  LINE(220);
+  LINE(221);
         {
             {CLUREF T_2_1;
             err = op_own_name(&T_2_1);
@@ -1398,7 +1407,7 @@ CLUREF e;
             }
             }
 
-  LINE(221);
+  LINE(222);
         {
         CLUREF T_2_1;
         err = stringOPconcat(defn_name, STR__137OWN_137DEFN_040_052op_137own_137ptr_073, &T_2_1);
@@ -1409,7 +1418,7 @@ CLUREF e;
         }
         }/* end if */
 
-  LINE(223);
+  LINE(224);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -1423,7 +1432,7 @@ CLUREF e;
                 goto ex_0;}
             lv.num = T_1_3.array->store->data[T_1_1.num - T_1_3.array->ext_low + T_1_3.array->int_low];
 
-  LINE(224);
+  LINE(225);
             {
                 {CLUREF T_2_1;
                 T_2_1.num = lv.vec->data[1];
@@ -1431,7 +1440,7 @@ CLUREF e;
                 }
                 }
 
-  LINE(225);
+  LINE(226);
             {
             CLUREF T_2_1;
             CLUREF T_2_2;
@@ -1443,13 +1452,13 @@ CLUREF e;
                 for (T_2_2.num = 1; T_2_2.num <= T_2_3.num; T_2_2.num++) {
                     id.num = T_2_4.vec->data[T_2_2.num - 1];
 
-  LINE(226);
+  LINE(227);
                     {
                     err = g_envOPputs(e, STR__040_040_040_040);
                     if (err != ERR_ok) goto ex_0;
                     }
 
-  LINE(227);
+  LINE(228);
                     {
                     CLUREF T_3_1;
                     err = idnlit(id, &T_3_1);
@@ -1464,7 +1473,7 @@ CLUREF e;
     }
     end_inline_for_1:;
 
-  LINE(230);
+  LINE(231);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -1473,7 +1482,7 @@ CLUREF e;
     T_1_2.num = T_1_1.num ^ 1;
     if (T_1_2.num == true) {
 
-  LINE(231);
+  LINE(232);
         {
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -1483,7 +1492,7 @@ CLUREF e;
             for (T_2_1.num = 1; T_2_1.num <= T_2_2.num; T_2_1.num++) {
                 a.num = T_2_3.vec->data[T_2_1.num - 1];
 
-  LINE(232);
+  LINE(233);
                 {
                     {CLUREF T_3_1;
                     T_3_1.num = a.vec->data[1];
@@ -1491,7 +1500,7 @@ CLUREF e;
                     }
                     }
 
-  LINE(233);
+  LINE(234);
                 {
                 CLUREF T_3_1;
                 CLUREF T_3_2;
@@ -1503,13 +1512,13 @@ CLUREF e;
                     for (T_3_2.num = 1; T_3_2.num <= T_3_3.num; T_3_2.num++) {
                         id.num = T_3_4.vec->data[T_3_2.num - 1];
 
-  LINE(234);
+  LINE(235);
                         {
                         err = g_envOPputs(e, STR__040_040_040_040);
                         if (err != ERR_ok) goto ex_0;
                         }
 
-  LINE(235);
+  LINE(236);
                         {
                         CLUREF T_4_1;
                         err = idnlit(id, &T_4_1);
@@ -1526,7 +1535,7 @@ CLUREF e;
         }
         }/* end if */
 
-  LINE(256);
+  LINE(257);
     {
     err = g_envOPputl(e, STR__040_040_040_040_175_040_052locals_073);
     if (err != ERR_ok) goto ex_0;
@@ -1590,9 +1599,9 @@ CLUREF bod;
     CLUREF next_bodies;
     CLUREF current_bodies;
     CLUREF each_for;
-    enter_proc(265);
+    enter_proc(266);
 
-  LINE(270);
+  LINE(271);
     {
     CLUREF T_1_1;
     err = arrayOPnew(&T_1_1);
@@ -1600,23 +1609,23 @@ CLUREF bod;
     next_bodies.num = T_1_1.num;
     }
 
-  LINE(271);
+  LINE(272);
     {
     CLUREF T_1_1;
     err = g_iterbody_names_asst(next_bodies, arr, bod, &T_1_1);
     if (err != ERR_ok) goto ex_0;
     }
 
-  LINE(273);
+  LINE(274);
     for (;;) {
         if (true != true) { break; }
 
-  LINE(275);
+  LINE(276);
         {
         current_bodies.num = next_bodies.num;
         }
 
-  LINE(276);
+  LINE(277);
         {
         CLUREF T_2_1;
         err = arrayOPnew(&T_2_1);
@@ -1624,7 +1633,7 @@ CLUREF bod;
         next_bodies.num = T_2_1.num;
         }
 
-  LINE(278);
+  LINE(279);
         {
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -1638,7 +1647,7 @@ CLUREF bod;
                     goto ex_0;}
                 each_for.num = T_2_3.array->store->data[T_2_1.num - T_2_3.array->ext_low + T_2_3.array->int_low];
 
-  LINE(279);
+  LINE(280);
                 {
                 CLUREF T_3_1;
                 CLUREF T_3_2;
@@ -1652,7 +1661,7 @@ CLUREF bod;
         }
         end_inline_for_1:;
 
-  LINE(282);
+  LINE(283);
         {
         CLUREF T_2_1;
         T_2_1.num = (next_bodies.array->ext_size == 0)? true : false;
@@ -1705,9 +1714,9 @@ CLUREF *ret_1;
     CLUREF e;
     CLUREF a;
     CLUREF rs;
-    enter_proc(288);
+    enter_proc(289);
 
-  LINE(290);
+  LINE(291);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -1717,7 +1726,7 @@ CLUREF *ret_1;
         for (T_1_1.num = 1; T_1_1.num <= T_1_2.num; T_1_1.num++) {
             s.num = T_1_3.vec->data[T_1_1.num - 1];
 
-  LINE(291);
+  LINE(292);
             {
             CLUREF T_2_1;
             err = stmtOPget_abs(s, &T_2_1);
@@ -1740,7 +1749,7 @@ CLUREF *ret_1;
                 T_2_4.num = T_2_1.cell->value;
                 f.num = T_2_4.num;
 
-  LINE(295);
+  LINE(296);
                     {
                     CLUREF T_3_1;
                     CLUREF T_3_2;
@@ -1751,7 +1760,7 @@ CLUREF *ret_1;
                     if (err != ERR_ok) goto ex_0;
                     if (T_3_3.num == true) {
 
-  LINE(296);
+  LINE(297);
                         {
                         CLUREF T_4_1;
                         CLUREF T_4_2;
@@ -1764,7 +1773,7 @@ CLUREF *ret_1;
                         }
                     else {
 
-  LINE(298);
+  LINE(299);
                         {
                         CLUREF T_4_1;
                         err = ibOPnext_name(&T_4_1);
@@ -1779,13 +1788,13 @@ CLUREF *ret_1;
                         }
                         }
 
-  LINE(299);
+  LINE(300);
                         {
                         err = ibOPadd_body(f);
                         if (err != ERR_ok) goto ex_0;
                         }
 
-  LINE(300);
+  LINE(301);
                         {
                         {
                         if ((out.array->int_low + out.array->ext_size + 1) < out.array->int_size) {
@@ -1804,7 +1813,7 @@ CLUREF *ret_1;
                 T_2_5.num = T_2_1.cell->value;
                 b.num = T_2_5.num;
 
-  LINE(303);
+  LINE(304);
                     {
                     CLUREF T_3_1;
                     CLUREF T_3_2;
@@ -1819,7 +1828,7 @@ CLUREF *ret_1;
                 T_2_6.num = T_2_1.cell->value;
                 w.num = T_2_6.num;
 
-  LINE(305);
+  LINE(306);
                     {
                     CLUREF T_3_1;
                     CLUREF T_3_2;
@@ -1836,7 +1845,7 @@ CLUREF *ret_1;
                 T_2_7.num = T_2_1.cell->value;
                 i.num = T_2_7.num;
 
-  LINE(307);
+  LINE(308);
                     {
                     CLUREF T_3_1;
                     CLUREF T_3_2;
@@ -1848,7 +1857,7 @@ CLUREF *ret_1;
                         for (T_3_2.num = 1; T_3_2.num <= T_3_3.num; T_3_2.num++) {
                             arm.num = T_3_4.vec->data[T_3_2.num - 1];
 
-  LINE(308);
+  LINE(309);
                             {
                             CLUREF T_4_1;
                             CLUREF T_4_2;
@@ -1862,7 +1871,7 @@ CLUREF *ret_1;
                     }
                     end_inline_for_2:;
 
-  LINE(310);
+  LINE(311);
                     {
                     CLUREF T_3_1;
                     T_3_1.num = i.vec->data[1];
@@ -1872,7 +1881,7 @@ CLUREF *ret_1;
                         T_3_2.num = T_3_1.cell->value;
                         b.num = T_3_2.num;
 
-  LINE(312);
+  LINE(313);
                             {
                             CLUREF T_4_1;
                             CLUREF T_4_2;
@@ -1893,7 +1902,7 @@ CLUREF *ret_1;
                 T_2_8.num = T_2_1.cell->value;
                 t.num = T_2_8.num;
 
-  LINE(316);
+  LINE(317);
                     {
                     CLUREF T_3_1;
                     CLUREF T_3_2;
@@ -1905,7 +1914,7 @@ CLUREF *ret_1;
                         for (T_3_2.num = 1; T_3_2.num <= T_3_3.num; T_3_2.num++) {
                             arm.num = T_3_4.vec->data[T_3_2.num - 1];
 
-  LINE(317);
+  LINE(318);
                             {
                             CLUREF T_4_1;
                             CLUREF T_4_2;
@@ -1919,7 +1928,7 @@ CLUREF *ret_1;
                     }
                     end_inline_for_3:;
 
-  LINE(319);
+  LINE(320);
                     {
                     CLUREF T_3_1;
                     T_3_1.num = t.vec->data[2];
@@ -1929,7 +1938,7 @@ CLUREF *ret_1;
                         T_3_2.num = T_3_1.cell->value;
                         b.num = T_3_2.num;
 
-  LINE(321);
+  LINE(322);
                             {
                             CLUREF T_4_1;
                             CLUREF T_4_2;
@@ -1950,7 +1959,7 @@ CLUREF *ret_1;
                 T_2_9.num = T_2_1.cell->value;
                 e.num = T_2_9.num;
 
-  LINE(325);
+  LINE(326);
                     {
                     CLUREF T_3_1;
                     CLUREF T_3_2;
@@ -1962,7 +1971,7 @@ CLUREF *ret_1;
                     if (err != ERR_ok) goto ex_0;
                     }
 
-  LINE(326);
+  LINE(327);
                     {
                     CLUREF T_3_1;
                     CLUREF T_3_2;
@@ -1974,7 +1983,7 @@ CLUREF *ret_1;
                         for (T_3_2.num = 1; T_3_2.num <= T_3_3.num; T_3_2.num++) {
                             a.num = T_3_4.vec->data[T_3_2.num - 1];
 
-  LINE(327);
+  LINE(328);
                             {
                             CLUREF T_4_1;
                             CLUREF T_4_2;
@@ -1988,7 +1997,7 @@ CLUREF *ret_1;
                     }
                     end_inline_for_4:;
 
-  LINE(329);
+  LINE(330);
                     {
                     CLUREF T_3_1;
                     T_3_1.num = e.vec->data[1];
@@ -1998,7 +2007,7 @@ CLUREF *ret_1;
                         T_3_2.num = T_3_1.cell->value;
                         a.num = T_3_2.num;
 
-  LINE(331);
+  LINE(332);
                             {
                             CLUREF T_4_1;
                             CLUREF T_4_2;
@@ -2021,7 +2030,7 @@ CLUREF *ret_1;
                 T_2_10.num = T_2_1.cell->value;
                 rs.num = T_2_10.num;
 
-  LINE(335);
+  LINE(336);
                     {
                     CLUREF T_3_1;
                     CLUREF T_3_2;
@@ -2042,7 +2051,7 @@ CLUREF *ret_1;
     }
     end_inline_for_1:;
 
-  LINE(339);
+  LINE(340);
     {
     {
     ret_1->num = out.num;
@@ -2137,16 +2146,16 @@ errcode loop_contextOPinit()
             err = loop_context_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(364);
+    enter_proc(365);
 
-  LINE(366);
+  LINE(367);
     {
     CLUREF T_1_1;
     CellAlloc(3, nil, T_1_1);
     loop_contextOPstate.num = T_1_1.num;
     }
 
-  LINE(367);
+  LINE(368);
     {
     CLUREF T_1_1;
     err = arrayOPnew(&T_1_1);
@@ -2154,12 +2163,12 @@ errcode loop_contextOPinit()
     loop_contextOPstack.num = T_1_1.num;
     }
 
-  LINE(368);
+  LINE(369);
     {
     loop_contextOPwhile_count.num = 0;
     }
 
-  LINE(369);
+  LINE(370);
     {
     CLUREF T_1_1;
     err = arrayOPnew(&T_1_1);
@@ -2167,12 +2176,12 @@ errcode loop_contextOPinit()
     loop_contextOPwhile_count_stack.num = T_1_1.num;
     }
 
-  LINE(370);
+  LINE(371);
     {
     loop_contextOPinline_for_count.num = 0;
     }
 
-  LINE(371);
+  LINE(372);
     {
     CLUREF T_1_1;
     err = arrayOPnew(&T_1_1);
@@ -2202,9 +2211,9 @@ errcode loop_contextOPenter_while()
             err = loop_context_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(375);
+    enter_proc(376);
 
-  LINE(377);
+  LINE(378);
     {
     {
     if ((loop_contextOPstack.array->int_low + loop_contextOPstack.array->ext_size + 1) < loop_contextOPstack.array->int_size) {
@@ -2216,14 +2225,14 @@ errcode loop_contextOPenter_while()
     }
     }
 
-  LINE(378);
+  LINE(379);
     {
     CLUREF T_1_1;
     CellAlloc(4, nil, T_1_1);
     loop_contextOPstate.num = T_1_1.num;
     }
 
-  LINE(379);
+  LINE(380);
     {
     CLUREF T_1_1;
     if (__builtin_add_overflow(loop_contextOPwhile_count.num, 1, &T_1_1.num)) {
@@ -2232,7 +2241,7 @@ errcode loop_contextOPenter_while()
     loop_contextOPwhile_count.num = T_1_1.num;
     }
 
-  LINE(380);
+  LINE(381);
     {
     {
     if ((loop_contextOPwhile_count_stack.array->int_low + loop_contextOPwhile_count_stack.array->ext_size + 1) < loop_contextOPwhile_count_stack.array->int_size) {
@@ -2266,9 +2275,9 @@ errcode loop_contextOPenter_inline_for()
             err = loop_context_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(384);
+    enter_proc(385);
 
-  LINE(386);
+  LINE(387);
     {
     {
     if ((loop_contextOPstack.array->int_low + loop_contextOPstack.array->ext_size + 1) < loop_contextOPstack.array->int_size) {
@@ -2280,14 +2289,14 @@ errcode loop_contextOPenter_inline_for()
     }
     }
 
-  LINE(387);
+  LINE(388);
     {
     CLUREF T_1_1;
     CellAlloc(2, nil, T_1_1);
     loop_contextOPstate.num = T_1_1.num;
     }
 
-  LINE(388);
+  LINE(389);
     {
     CLUREF T_1_1;
     if (__builtin_add_overflow(loop_contextOPinline_for_count.num, 1, &T_1_1.num)) {
@@ -2296,7 +2305,7 @@ errcode loop_contextOPenter_inline_for()
     loop_contextOPinline_for_count.num = T_1_1.num;
     }
 
-  LINE(389);
+  LINE(390);
     {
     {
     if ((loop_contextOPinline_for_count_stack.array->int_low + loop_contextOPinline_for_count_stack.array->ext_size + 1) < loop_contextOPinline_for_count_stack.array->int_size) {
@@ -2330,9 +2339,9 @@ errcode loop_contextOPenter_for()
             err = loop_context_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(393);
+    enter_proc(394);
 
-  LINE(395);
+  LINE(396);
     {
     {
     if ((loop_contextOPstack.array->int_low + loop_contextOPstack.array->ext_size + 1) < loop_contextOPstack.array->int_size) {
@@ -2344,7 +2353,7 @@ errcode loop_contextOPenter_for()
     }
     }
 
-  LINE(396);
+  LINE(397);
     {
     CLUREF T_1_1;
     CellAlloc(1, nil, T_1_1);
@@ -2373,15 +2382,15 @@ errcode loop_contextOPleave()
             err = loop_context_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(400);
+    enter_proc(401);
 
-  LINE(402);
+  LINE(403);
     {
     CLUREF T_1_1;
     if (loop_contextOPstate.cell->tag == 4) T_1_1.num = true; else T_1_1.num = false;
     if (T_1_1.num == true) {
 
-  LINE(404);
+  LINE(405);
         {
         CLUREF T_2_1;
         err = arrayOPremh(loop_contextOPwhile_count_stack, &T_2_1);
@@ -2390,13 +2399,13 @@ errcode loop_contextOPleave()
         }
         }/* end if */
 
-  LINE(406);
+  LINE(407);
     {
     CLUREF T_1_1;
     if (loop_contextOPstate.cell->tag == 2) T_1_1.num = true; else T_1_1.num = false;
     if (T_1_1.num == true) {
 
-  LINE(408);
+  LINE(409);
         {
         CLUREF T_2_1;
         err = arrayOPremh(loop_contextOPinline_for_count_stack, &T_2_1);
@@ -2405,7 +2414,7 @@ errcode loop_contextOPleave()
         }
         }/* end if */
 
-  LINE(410);
+  LINE(411);
     {
     CLUREF T_1_1;
     err = arrayOPremh(loop_contextOPstack, &T_1_1);
@@ -2436,15 +2445,15 @@ CLUREF *ret_1;
             err = loop_context_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(414);
+    enter_proc(415);
 
-  LINE(415);
+  LINE(416);
     {
     switch (loop_contextOPstate.cell->tag) {
     case 1: 
          {
 
-  LINE(417);
+  LINE(418);
             {
             {
             ret_1->tf = true;
@@ -2454,7 +2463,7 @@ CLUREF *ret_1;
             }
     default: {
 
-  LINE(419);
+  LINE(420);
         {
         {
         ret_1->tf = false;
@@ -2488,15 +2497,15 @@ CLUREF *ret_1;
             err = loop_context_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(423);
+    enter_proc(424);
 
-  LINE(424);
+  LINE(425);
     {
     switch (loop_contextOPstate.cell->tag) {
     case 4: 
          {
 
-  LINE(426);
+  LINE(427);
             {
             {
             ret_1->tf = true;
@@ -2506,7 +2515,7 @@ CLUREF *ret_1;
             }
     default: {
 
-  LINE(428);
+  LINE(429);
         {
         {
         ret_1->tf = false;
@@ -2540,15 +2549,15 @@ CLUREF *ret_1;
             err = loop_context_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(432);
+    enter_proc(433);
 
-  LINE(433);
+  LINE(434);
     {
     switch (loop_contextOPstate.cell->tag) {
     case 2: 
          {
 
-  LINE(435);
+  LINE(436);
             {
             {
             ret_1->tf = true;
@@ -2558,7 +2567,7 @@ CLUREF *ret_1;
             }
     default: {
 
-  LINE(437);
+  LINE(438);
         {
         {
         ret_1->tf = false;
@@ -2592,9 +2601,9 @@ CLUREF *ret_1;
             err = loop_context_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(441);
+    enter_proc(442);
 
-  LINE(442);
+  LINE(443);
     {
     {
     CLUREF T_1_1;
@@ -2628,9 +2637,9 @@ CLUREF *ret_1;
             err = loop_context_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(445);
+    enter_proc(446);
 
-  LINE(446);
+  LINE(447);
     {
     {
     CLUREF T_1_1;
@@ -2721,9 +2730,9 @@ CLUREF lvs;
             err = current_locals_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(461);
+    enter_proc(462);
 
-  LINE(462);
+  LINE(463);
     {
     current_localsOPcurr_lvs.num = lvs.num;
     }
@@ -2751,9 +2760,9 @@ CLUREF *ret_1;
             err = current_locals_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(465);
+    enter_proc(466);
 
-  LINE(466);
+  LINE(467);
     {
     {
     ret_1->num = current_localsOPcurr_lvs.num;
@@ -2851,14 +2860,14 @@ CLUREF app;
             }
         current_applyOPset_own_init = 1;
     }
-    enter_proc(485);
+    enter_proc(486);
 
-  LINE(486);
+  LINE(487);
     {
     current_applyOPcurr_app.num = app.num;
     }
 
-  LINE(487);
+  LINE(488);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -2868,7 +2877,7 @@ CLUREF app;
     current_applyOPcurr_app_name.num = T_1_2.num;
     }
 
-  LINE(488);
+  LINE(489);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -2879,7 +2888,7 @@ CLUREF app;
     T_1_3.num = (T_1_1.ch == T_1_2.ch)? true : false;
     if (T_1_3.num == true) {
 
-  LINE(489);
+  LINE(490);
         {
         CLUREF T_2_1;
         err = stringOPrest(current_applyOPcurr_app_name, CLU_2, &T_2_1);
@@ -2889,7 +2898,7 @@ CLUREF app;
         }
         }/* end if */
 
-  LINE(491);
+  LINE(492);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -2906,7 +2915,7 @@ CLUREF app;
         }
     else {
 
-  LINE(492);
+  LINE(493);
         {
         current_applyOPiterp.tf = false;
         }
@@ -2935,9 +2944,9 @@ CLUREF *ret_1;
             err = current_apply_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(495);
+    enter_proc(496);
 
-  LINE(496);
+  LINE(497);
     {
     {
     ret_1->num = current_applyOPcurr_app.num;
@@ -2968,9 +2977,9 @@ CLUREF *ret_1;
             err = current_apply_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(499);
+    enter_proc(500);
 
-  LINE(500);
+  LINE(501);
     {
     {
     CLUREF T_1_1;
@@ -3005,9 +3014,9 @@ CLUREF *ret_1;
             err = current_apply_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(503);
+    enter_proc(504);
 
-  LINE(504);
+  LINE(505);
     {
     {
     ret_1->num = current_applyOPcurr_app_name.num;
@@ -3043,9 +3052,9 @@ CLUREF *ret_1;
             }
         current_applyOPget_name_own_init = 1;
     }
-    enter_proc(507);
+    enter_proc(508);
 
-  LINE(508);
+  LINE(509);
     {
         {CLUREF T_1_1;
         err = current_typeOPget_name(&T_1_1);
@@ -3054,7 +3063,7 @@ CLUREF *ret_1;
         }
         }
 
-  LINE(509);
+  LINE(510);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -3073,7 +3082,7 @@ CLUREF *ret_1;
     }
     if (T_1_1.num == true) {
 
-  LINE(511);
+  LINE(512);
         {
         {
         CLUREF T_2_1;
@@ -3091,7 +3100,7 @@ CLUREF *ret_1;
         }
     else {
 
-  LINE(512);
+  LINE(513);
         {
         {
         CLUREF T_2_1;
@@ -3126,9 +3135,9 @@ CLUREF *ret_1;
             err = current_apply_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(516);
+    enter_proc(517);
 
-  LINE(517);
+  LINE(518);
     {
     {
     ret_1->num = current_applyOPcurr_app_name.num;
@@ -3159,9 +3168,9 @@ CLUREF *ret_1;
             err = current_apply_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(520);
+    enter_proc(521);
 
-  LINE(521);
+  LINE(522);
     {
     {
     ret_1->num = current_applyOPiterp.num;
@@ -3196,9 +3205,9 @@ CLUREF *ret_1;
             }
         current_applyOPparmd_own_init = 1;
     }
-    enter_proc(524);
+    enter_proc(525);
 
-  LINE(525);
+  LINE(526);
     {
     CLUREF T_1_1;
     T_1_1.num = ((current_applyOPcurr_app_name.str->size != STR_.str->size)? false :
@@ -3212,7 +3221,7 @@ CLUREF *ret_1;
         }
         }/* end if */
 
-  LINE(526);
+  LINE(527);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -3231,7 +3240,7 @@ CLUREF *ret_1;
         }
     else {
 
-  LINE(527);
+  LINE(528);
         {
         {
         ret_1->tf = false;
@@ -3270,15 +3279,15 @@ CLUREF *ret_1;
             }
         current_applyOPget_formals_string_own_init = 1;
     }
-    enter_proc(530);
+    enter_proc(531);
 
-  LINE(531);
+  LINE(532);
     {
         {result = STR_;
         }
         }
 
-  LINE(532);
+  LINE(533);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -3290,7 +3299,7 @@ CLUREF *ret_1;
         for (T_1_2.num = 1; T_1_2.num <= T_1_3.num; T_1_2.num++) {
             each_d.num = T_1_4.vec->data[T_1_2.num - 1];
 
-  LINE(533);
+  LINE(534);
             {
             CLUREF T_2_1;
             CLUREF T_2_2;
@@ -3302,7 +3311,7 @@ CLUREF *ret_1;
                 for (T_2_2.num = 1; T_2_2.num <= T_2_3.num; T_2_2.num++) {
                     each_i.num = T_2_4.vec->data[T_2_2.num - 1];
 
-  LINE(534);
+  LINE(535);
                     {
                     CLUREF T_3_1;
                     CLUREF T_3_2;
@@ -3322,7 +3331,7 @@ CLUREF *ret_1;
     }
     end_inline_for_1:;
 
-  LINE(537);
+  LINE(538);
     {
     {
     ret_1->num = result.num;
@@ -3356,9 +3365,9 @@ CLUREF *ret_1;
             err = current_apply_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(540);
+    enter_proc(541);
 
-  LINE(541);
+  LINE(542);
     {
         {CLUREF T_1_1;
         err = arrayOPpredict(CLU_1, CLU_10, &T_1_1);
@@ -3367,7 +3376,7 @@ CLUREF *ret_1;
         }
         }
 
-  LINE(542);
+  LINE(543);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -3379,7 +3388,7 @@ CLUREF *ret_1;
         for (T_1_2.num = 1; T_1_2.num <= T_1_3.num; T_1_2.num++) {
             each_d.num = T_1_4.vec->data[T_1_2.num - 1];
 
-  LINE(543);
+  LINE(544);
             {
             CLUREF T_2_1;
             CLUREF T_2_2;
@@ -3391,7 +3400,7 @@ CLUREF *ret_1;
                 for (T_2_2.num = 1; T_2_2.num <= T_2_3.num; T_2_2.num++) {
                     each_i.num = T_2_4.vec->data[T_2_2.num - 1];
 
-  LINE(544);
+  LINE(545);
                     {
                     CLUREF T_3_1;
                     err = idnOPget_str(each_i, &T_3_1);
@@ -3412,7 +3421,7 @@ CLUREF *ret_1;
     }
     end_inline_for_1:;
 
-  LINE(547);
+  LINE(548);
     {
     {
     ret_1->num = result.num;
@@ -3446,14 +3455,14 @@ errcode current_applyOPreset()
             }
         current_applyOPreset_own_init = 1;
     }
-    enter_proc(550);
+    enter_proc(551);
 
-  LINE(551);
+  LINE(552);
     {
     current_applyOPcurr_app_name = STR_;
     }
 
-  LINE(552);
+  LINE(553);
     {
     current_applyOPiterp.tf = false;
     }
@@ -3545,14 +3554,14 @@ CLUREF typ;
             err = current_type_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(571);
+    enter_proc(572);
 
-  LINE(572);
+  LINE(573);
     {
     current_typeOPcurr_typ.num = typ.num;
     }
 
-  LINE(573);
+  LINE(574);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -3585,9 +3594,9 @@ CLUREF *ret_1;
             err = current_type_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(576);
+    enter_proc(577);
 
-  LINE(577);
+  LINE(578);
     {
     {
     ret_1->num = current_typeOPcurr_typ.num;
@@ -3622,9 +3631,9 @@ CLUREF *ret_1;
             }
         current_typeOPexists_own_init = 1;
     }
-    enter_proc(580);
+    enter_proc(581);
 
-  LINE(581);
+  LINE(582);
     {
     CLUREF T_1_1;
     T_1_1.num = ((current_typeOPcurr_typ_name.str->size != STR_.str->size)? false :
@@ -3638,7 +3647,7 @@ CLUREF *ret_1;
         }
     else {
 
-  LINE(582);
+  LINE(583);
         {
         {
         ret_1->tf = true;
@@ -3670,9 +3679,9 @@ CLUREF *ret_1;
             err = current_type_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(585);
+    enter_proc(586);
 
-  LINE(586);
+  LINE(587);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -3691,7 +3700,7 @@ CLUREF *ret_1;
         }
     else {
 
-  LINE(587);
+  LINE(588);
         {
         {
         ret_1->tf = false;
@@ -3730,15 +3739,15 @@ CLUREF *ret_1;
             }
         current_typeOPget_formals_string_own_init = 1;
     }
-    enter_proc(590);
+    enter_proc(591);
 
-  LINE(591);
+  LINE(592);
     {
         {result = STR_;
         }
         }
 
-  LINE(592);
+  LINE(593);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -3750,7 +3759,7 @@ CLUREF *ret_1;
         for (T_1_2.num = 1; T_1_2.num <= T_1_3.num; T_1_2.num++) {
             each_d.num = T_1_4.vec->data[T_1_2.num - 1];
 
-  LINE(593);
+  LINE(594);
             {
             CLUREF T_2_1;
             CLUREF T_2_2;
@@ -3762,7 +3771,7 @@ CLUREF *ret_1;
                 for (T_2_2.num = 1; T_2_2.num <= T_2_3.num; T_2_2.num++) {
                     each_i.num = T_2_4.vec->data[T_2_2.num - 1];
 
-  LINE(594);
+  LINE(595);
                     {
                     CLUREF T_3_1;
                     CLUREF T_3_2;
@@ -3782,7 +3791,7 @@ CLUREF *ret_1;
     }
     end_inline_for_1:;
 
-  LINE(597);
+  LINE(598);
     {
     {
     ret_1->num = result.num;
@@ -3816,9 +3825,9 @@ CLUREF *ret_1;
             err = current_type_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(600);
+    enter_proc(601);
 
-  LINE(601);
+  LINE(602);
     {
         {CLUREF T_1_1;
         err = arrayOPpredict(CLU_1, CLU_10, &T_1_1);
@@ -3827,7 +3836,7 @@ CLUREF *ret_1;
         }
         }
 
-  LINE(602);
+  LINE(603);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -3839,7 +3848,7 @@ CLUREF *ret_1;
         for (T_1_2.num = 1; T_1_2.num <= T_1_3.num; T_1_2.num++) {
             each_d.num = T_1_4.vec->data[T_1_2.num - 1];
 
-  LINE(603);
+  LINE(604);
             {
             CLUREF T_2_1;
             CLUREF T_2_2;
@@ -3851,7 +3860,7 @@ CLUREF *ret_1;
                 for (T_2_2.num = 1; T_2_2.num <= T_2_3.num; T_2_2.num++) {
                     each_i.num = T_2_4.vec->data[T_2_2.num - 1];
 
-  LINE(604);
+  LINE(605);
                     {
                     CLUREF T_3_1;
                     err = idnOPget_str(each_i, &T_3_1);
@@ -3872,7 +3881,7 @@ CLUREF *ret_1;
     }
     end_inline_for_1:;
 
-  LINE(607);
+  LINE(608);
     {
     {
     ret_1->num = result.num;
@@ -3903,9 +3912,9 @@ CLUREF *ret_1;
             err = current_type_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(610);
+    enter_proc(611);
 
-  LINE(611);
+  LINE(612);
     {
     {
     ret_1->num = current_typeOPcurr_typ_name.num;
@@ -3936,9 +3945,9 @@ CLUREF generated;
             err = current_type_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(614);
+    enter_proc(615);
 
-  LINE(615);
+  LINE(616);
     {
     current_typeOPown_init_proc.num = generated.num;
     }
@@ -3970,9 +3979,9 @@ CLUREF *ret_1;
             }
         current_typeOPown_init_proc_exists_own_init = 1;
     }
-    enter_proc(618);
+    enter_proc(619);
 
-  LINE(619);
+  LINE(620);
     {
     CLUREF T_1_1;
     T_1_1.num = ((current_typeOPcurr_typ_name.str->size != STR_.str->size)? false :
@@ -3986,7 +3995,7 @@ CLUREF *ret_1;
         }
         }/* end if */
 
-  LINE(620);
+  LINE(621);
     {
     {
     ret_1->num = current_typeOPown_init_proc.num;
@@ -4020,14 +4029,14 @@ errcode current_typeOPreset()
             }
         current_typeOPreset_own_init = 1;
     }
-    enter_proc(623);
+    enter_proc(624);
 
-  LINE(624);
+  LINE(625);
     {
     current_typeOPcurr_typ_name = STR_;
     }
 
-  LINE(625);
+  LINE(626);
     {
     current_typeOPown_init_proc.tf = false;
     }
@@ -4114,9 +4123,9 @@ CLUREF ilist;
             err = owns_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(635);
+    enter_proc(636);
 
-  LINE(637);
+  LINE(638);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -4126,7 +4135,7 @@ CLUREF ilist;
         for (T_1_1.num = 1; T_1_1.num <= T_1_2.num; T_1_1.num++) {
             each_i.num = T_1_3.vec->data[T_1_1.num - 1];
 
-  LINE(638);
+  LINE(639);
             {
             CLUREF T_2_1;
             err = sequenceOPaddh(ownsOPcurrent_owns, each_i, &T_2_1);
@@ -4159,9 +4168,9 @@ errcode ownsOPforget()
             err = owns_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(643);
+    enter_proc(644);
 
-  LINE(645);
+  LINE(646);
     {
     CLUREF T_1_1;
     err = sequenceOPnew(&T_1_1);
@@ -4198,9 +4207,9 @@ CLUREF *ret_1;
             err = owns_own_init_proc();
             if (err != ERR_ok) goto ex_0;
             }
-    enter_proc(649);
+    enter_proc(650);
 
-  LINE(650);
+  LINE(651);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -4210,7 +4219,7 @@ CLUREF *ret_1;
         for (T_1_1.num = 1; T_1_1.num <= T_1_2.num; T_1_1.num++) {
             this_init.num = T_1_3.vec->data[T_1_1.num - 1];
 
-  LINE(651);
+  LINE(652);
             {
             CLUREF T_2_1;
             T_2_1.num = this_init.vec->data[1];
@@ -4220,7 +4229,7 @@ CLUREF *ret_1;
                 T_2_2.num = T_2_1.cell->value;
                 d.num = T_2_2.num;
 
-  LINE(653);
+  LINE(654);
                     {
                     CLUREF T_3_1;
                     CLUREF T_3_2;
@@ -4232,7 +4241,7 @@ CLUREF *ret_1;
                         for (T_3_2.num = 1; T_3_2.num <= T_3_3.num; T_3_2.num++) {
                             this_idn.num = T_3_4.vec->data[T_3_2.num - 1];
 
-  LINE(654);
+  LINE(655);
                             {
                             CLUREF T_4_1;
                             err = idnOPequal(this_idn, i, &T_4_1);
@@ -4255,7 +4264,7 @@ CLUREF *ret_1;
                 T_2_3.num = T_2_1.cell->value;
                 di.num = T_2_3.num;
 
-  LINE(657);
+  LINE(658);
                     {
                     CLUREF T_3_1;
                     CLUREF T_3_2;
@@ -4267,7 +4276,7 @@ CLUREF *ret_1;
                         for (T_3_2.num = 1; T_3_2.num <= T_3_3.num; T_3_2.num++) {
                             this_decl.num = T_3_4.vec->data[T_3_2.num - 1];
 
-  LINE(658);
+  LINE(659);
                             {
                             CLUREF T_4_1;
                             CLUREF T_4_2;
@@ -4279,7 +4288,7 @@ CLUREF *ret_1;
                                 for (T_4_2.num = 1; T_4_2.num <= T_4_3.num; T_4_2.num++) {
                                     this_idn.num = T_4_4.vec->data[T_4_2.num - 1];
 
-  LINE(659);
+  LINE(660);
                                     {
                                     CLUREF T_5_1;
                                     err = idnOPequal(this_idn, i, &T_5_1);
@@ -4306,7 +4315,7 @@ CLUREF *ret_1;
     }
     end_inline_for_1:;
 
-  LINE(664);
+  LINE(665);
     {
     {
     ret_1->tf = false;
