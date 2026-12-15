@@ -142,6 +142,7 @@ extern errcode stringOPappend();
 extern errcode charOPi2c();
 extern errcode stringOPequal();
 extern errcode stringOPindexc();
+extern errcode streamOPempty();
 extern errcode stringOPempty();
 CLUREF STR_and;
 CLUREF STR_mul;
@@ -5638,9 +5639,9 @@ CLUREF e;
             }
         p_envOPcomment_own_init = 1;
     }
-    enter_proc(841);
+    enter_proc(842);
 
-  LINE(842);
+  LINE(843);
     {
         {CLUREF T_1_1;
         T_1_1.num = e.vec->data[9];
@@ -5648,11 +5649,11 @@ CLUREF e;
         }
         }
 
-  LINE(843);
+  LINE(844);
     for (;;) {
         if (true != true) { break; }
 
-  LINE(844);
+  LINE(845);
         {
         CLUREF T_3_1;
         CLUREF T_3_2;
@@ -5669,7 +5670,7 @@ CLUREF e;
         case 1: 
              {
 
-  LINE(846);
+  LINE(847);
                 {
                     {CLUREF T_4_1;
                     err = streamOPgetc(st, &T_4_1);
@@ -5678,7 +5679,7 @@ CLUREF e;
                     }
                     }
 
-  LINE(847);
+  LINE(848);
                 {
                 CLUREF T_5_1;
                 CLUREF T_5_2;
@@ -5698,7 +5699,7 @@ CLUREF e;
                 }
                 if (T_5_1.num == true) {
 
-  LINE(848);
+  LINE(849);
                     {
                     {signal (ERR_ok);}}
                     }
@@ -5709,18 +5710,51 @@ CLUREF e;
                 CLUREF T_5_10;
                 CLUREF T_5_11;
                 CLUREF T_5_12;
-                T_5_8.ch = ' ';
-                T_5_9.num = (c.ch == T_5_8.ch)? true : false;
-                T_5_7.num = T_5_9.num;
-                if (!T_5_9.num) {
-                    T_5_10.ch = '\t';
-                    T_5_11.num = (c.ch == T_5_10.ch)? true : false;
-                    T_5_7.num = T_5_11.num;
+                CLUREF T_5_13;
+                CLUREF T_5_14;
+                CLUREF T_5_15;
+                T_5_9.ch = '\r';
+                T_5_10.num = (c.ch == T_5_9.ch)? true : false;
+                T_5_8.num = T_5_10.num;
+                if (T_5_10.num) {
+                    err = streamOPempty(st, &T_5_11);
+                    if (err != ERR_ok) goto ex_2;
+                    T_5_12.num = T_5_11.num ^ 1;
+                    T_5_8.num = T_5_12.num;
                 }
-                T_5_12.num = T_5_7.num ^ 1;
-                if (T_5_12.num == true) {
+                T_5_7.num = T_5_8.num;
+                if (T_5_8.num) {
+                    err = streamOPpeekc(st, &T_5_13);
+                    if (err != ERR_ok) goto ex_2;
+                    T_5_14.ch = '\n';
+                    T_5_15.num = (T_5_13.ch == T_5_14.ch)? true : false;
+                    T_5_7.num = T_5_15.num;
+                }
+                if (T_5_7.num == true) {
 
-  LINE(850);
+  LINE(852);
+                    {
+                    {signal (ERR_ok);}}
+                    }
+                else {
+                CLUREF T_5_16;
+                CLUREF T_5_17;
+                CLUREF T_5_18;
+                CLUREF T_5_19;
+                CLUREF T_5_20;
+                CLUREF T_5_21;
+                T_5_17.ch = ' ';
+                T_5_18.num = (c.ch == T_5_17.ch)? true : false;
+                T_5_16.num = T_5_18.num;
+                if (!T_5_18.num) {
+                    T_5_19.ch = '\t';
+                    T_5_20.num = (c.ch == T_5_19.ch)? true : false;
+                    T_5_16.num = T_5_20.num;
+                }
+                T_5_21.num = T_5_16.num ^ 1;
+                if (T_5_21.num == true) {
+
+  LINE(854);
                     {
                     CLUREF T_6_1;
                     err = cprint_form(c, &T_6_1);
@@ -5729,12 +5763,12 @@ CLUREF e;
                     if (err != ERR_ok) goto ex_2;
                     }
                     }
-                    }}/* end if */
+                    }}}/* end if */
                     goto end_2;
                     ex_2:
                         if ((err == ERR_end_of_file)) {
 
-  LINE(852);
+  LINE(856);
                             {
                             {signal (ERR_ok);}}
                         }
@@ -5747,14 +5781,14 @@ CLUREF e;
         case 4: 
              {
 
-  LINE(854);
+  LINE(858);
                 {
                 {signal (ERR_ok);}}
                 break;
                 }
         default: {
 
-  LINE(856);
+  LINE(860);
             {
             CLUREF T_4_1;
             err = streamOPgetc(st, &T_4_1);
@@ -5767,7 +5801,7 @@ CLUREF e;
             ex_1:
                 if ((err == ERR_bounds)) {
 
-  LINE(859);
+  LINE(863);
                     {
                     CLUREF T_3_1;
                     CLUREF T_3_2;
@@ -5781,7 +5815,7 @@ CLUREF e;
                 }
                 else if ((err == ERR_end_of_file)) {
 
-  LINE(862);
+  LINE(866);
                     {
                     {signal (ERR_ok);}}
                 }
@@ -5822,9 +5856,9 @@ CLUREF why;
             }
         p_envOPbad_own_init = 1;
     }
-    enter_proc(867);
+    enter_proc(871);
 
-  LINE(868);
+  LINE(872);
     {
         {CLUREF T_1_1;
         T_1_1.num = e.vec->data[5];
@@ -5832,10 +5866,10 @@ CLUREF why;
         }
         }
 
-  LINE(869);
+  LINE(873);
     {
 
-  LINE(870);
+  LINE(874);
         {
         CLUREF T_3_1;
         CLUREF T_3_2;
@@ -5846,13 +5880,13 @@ CLUREF why;
         if (err != ERR_ok) goto ex_1;
         }
 
-  LINE(871);
+  LINE(875);
         {
         err = streamOPputs(st, STR__072_011);
         if (err != ERR_ok) goto ex_1;
         }
 
-  LINE(872);
+  LINE(876);
         {
         CLUREF T_3_1;
         T_3_1.num = e.vec->data[6];
@@ -5860,13 +5894,13 @@ CLUREF why;
         if (err != ERR_ok) goto ex_1;
         }
 
-  LINE(873);
+  LINE(877);
         {
         err = streamOPputs(st, why);
         if (err != ERR_ok) goto ex_1;
         }
 
-  LINE(874);
+  LINE(878);
         {
         CLUREF T_3_1;
         CLUREF T_3_2;
@@ -5875,13 +5909,13 @@ CLUREF why;
         T_3_2.num = T_3_1.num ^ 1;
         if (T_3_2.num == true) {
 
-  LINE(875);
+  LINE(879);
             {
             err = streamOPputs(st, STR__072_040);
             if (err != ERR_ok) goto ex_1;
             }
 
-  LINE(876);
+  LINE(880);
             {
             err = streamOPputs(st, text);
             if (err != ERR_ok) goto ex_1;
@@ -5889,7 +5923,7 @@ CLUREF why;
             }
             }/* end if */
 
-  LINE(878);
+  LINE(882);
         {
         CLUREF T_3_1;
         T_3_1.ch = '\n';
@@ -5906,7 +5940,7 @@ CLUREF why;
             }
         end_1:;
 
-  LINE(880);
+  LINE(884);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -6029,9 +6063,9 @@ CLUREF *ret_1;
         stringOPcons("&", CLU_1, CLU_1, &STR__046);
         cprint_form_own_init = 1;
     }
-    enter_proc(885);
+    enter_proc(889);
 
-  LINE(886);
+  LINE(890);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -6040,7 +6074,7 @@ CLUREF *ret_1;
     if (err != ERR_ok) goto ex_0;
     if (T_1_2.num == true) {
 
-  LINE(887);
+  LINE(891);
         {
         {
         CLUREF T_2_1;
@@ -6069,7 +6103,7 @@ CLUREF *ret_1;
     if (err != ERR_ok) goto ex_0;
     if (T_1_4.num == true) {
 
-  LINE(889);
+  LINE(893);
         {
         {
         CLUREF T_2_1;
@@ -6086,7 +6120,7 @@ CLUREF *ret_1;
     T_1_6.num = (c.ch == T_1_5.ch)? true : false;
     if (T_1_6.num == true) {
 
-  LINE(891);
+  LINE(895);
         {
         {
         ret_1->str = STR__136_077.str;
@@ -6095,7 +6129,7 @@ CLUREF *ret_1;
         }
         }}}/* end if */
 
-  LINE(892);
+  LINE(896);
     {
         {CLUREF T_1_1;
         T_1_1.num = (long)(c.ch & 0xff);
@@ -6103,7 +6137,7 @@ CLUREF *ret_1;
         }
         }
 
-  LINE(893);
+  LINE(897);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -6120,7 +6154,7 @@ CLUREF *ret_1;
     }
     if (T_1_1.num == true) {
 
-  LINE(894);
+  LINE(898);
         {
         {
         CLUREF T_2_1;
@@ -6146,7 +6180,7 @@ CLUREF *ret_1;
         }
     else {
 
-  LINE(895);
+  LINE(899);
         {
         {
         CLUREF T_2_1;
