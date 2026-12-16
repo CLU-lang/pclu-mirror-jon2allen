@@ -1408,8 +1408,14 @@ g_int_const1 = proc (e: g_env, i: int) returns (exprlist)
     return(exprlist$fill(1, res))
     end g_int_const1
 
+% Only the ints of int_const have a CLU_n constant; any other int, also a
+% negative one, is written as a CLUREF with that value.
+
 g_int_const = proc(e: g_env, i: int)
-    g_env$puts(e, "CLU_" || int$unparse(i))
+    if int_const$exists(i)
+       then g_env$puts(e, "CLU_" || int$unparse(i))
+       else g_env$puts(e, "((CLUREF){.num = " || int$unparse(i) || "})")
+       end
     end g_int_const
 
 g_bool_const = proc(e: g_env, b: bool)
