@@ -6534,11 +6534,22 @@ CLUREF *ret_1;
     CLUREF T_1_1;
     CLUREF T_1_2;
     CLUREF T_1_3;
-    T_1_1.ch = '\n';
-    err = stringOPindexc(T_1_1, term, &T_1_2);
-    if (err != ERR_ok) goto ex_0;
-    T_1_3.num = (T_1_2.num == 0)? true : false;
-    if (T_1_3.num == true) {
+    CLUREF T_1_4;
+    CLUREF T_1_5;
+    CLUREF T_1_6;
+    CLUREF T_1_7;
+    T_1_2.num = sb.vec->data[3];
+    T_1_3.ch = '\n';
+    T_1_4.num = (T_1_2.ch == T_1_3.ch)? true : false;
+    T_1_1.num = T_1_4.num;
+    if (T_1_4.num) {
+        T_1_5.ch = '\n';
+        err = stringOPindexc(T_1_5, term, &T_1_6);
+        if (err != ERR_ok) goto ex_0;
+        T_1_7.num = (T_1_6.num == 0)? true : false;
+        T_1_1.num = T_1_7.num;
+    }
+    if (T_1_1.num == true) {
 
   LINE(943);
         {
