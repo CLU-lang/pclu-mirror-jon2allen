@@ -1305,7 +1305,14 @@ CLUREF *ret_1;
   LINE(178);
         {
         CLUREF T_3_1;
-        T_3_1.num = (months.num == 0)? true : false;
+        CLUREF T_3_2;
+        CLUREF T_3_3;
+        T_3_2.num = (months.num == 0)? true : false;
+        T_3_1.num = T_3_2.num;
+        if (T_3_2.num) {
+            T_3_3.num = (years.num == 0)? true : false;
+            T_3_1.num = T_3_3.num;
+        }
         if (T_3_1.num == true) {
 
   LINE(179);
