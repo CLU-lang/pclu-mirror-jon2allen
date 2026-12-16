@@ -43,7 +43,7 @@ CLUREF wd, oname, nname, home;
 	err = file_nameOPunparse(nname, &nname);
 	if (err != ERR_ok) resignal(err);
 
-	uerr = link(oname.ref, nname.ref);
+	uerr = link(oname.str->data, nname.str->data);
 	if (uerr == 0) {
 		signal(ERR_ok);
 		}
